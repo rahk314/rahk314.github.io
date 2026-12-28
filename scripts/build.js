@@ -54,8 +54,9 @@ const skills=[
  ['Mechatronics','ESP32, Arduino, IMUs, motor control',0],
  ['Automation','UR5 robots, BUMES, Python, CAM',2],
  ['Quality & validation','Root cause analysis, SPC, test fixtures',-1]];
-const home=`<section class="hero"><div class="intro"><div class="eyebrow"><i></i> Mechanical engineering</div>
-<h1>Rahul Kumar<span>.</span></h1>
+const home=`<section class="hero"><div class="intro">
+<div class="identity">${photo('','headshot','Rahul Kumar',true)}<div><div class="eyebrow"> Mechanical engineering</div>
+<h1>Rahul Kumar<span>.</span></h1></div></div>
 <p>I design, build, and test mechanical systems, from assistive devices to automated production lines.</p>
 <p class="school">Boston University ’27 <b>·</b> Manufacturing Engineering</p>
 <div class="actions"><a class="button primary" href="#work">View projects ${icon('down')}</a><a class="button" href="#contact">Get in touch ${icon('up')}</a></div></div>
@@ -64,7 +65,7 @@ ${metric([['69%','Less rotational spillage in V1 testing'],['30%','Lighter contr
 <section id="work" class="section"><div class="sectionhead"><h2>Selected projects<span>.</span></h2><a href="workshop/index.html">${icon('box')} Explore in 3D ${icon('up')}</a></div>
 <div class="grid">${projects.map(card).join('')}</div></section>
 <section class="section bio" id="experience"><div><h2>Experience<span>.</span></h2>
-<div class="profile">${photo('','headshot','Rahul Kumar')}<div><strong>Boston University</strong><p>B.S. in Mechanical Engineering<br>Manufacturing concentration<br>Expected May 2027</p></div></div>
+<div class="profile"><div><strong>Boston University</strong><p>B.S. in Mechanical Engineering<br>Manufacturing concentration<br>Expected May 2027</p></div></div>
 <a class="inline" href="${pdf}">Read full résumé ${icon('up')}</a></div>
 <div class="roles">
 <article><div class="meta">Jun – Aug 2026 · Needham, MA</div><h3>SharkNinja</h3><strong>CORE Quality Engineering Intern</strong>
