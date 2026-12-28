@@ -257,3 +257,13 @@ dialog button{position:absolute;right:16px;top:16px;width:44px;height:44px;font-
  .cart-plots,.cart-speed,.cart-study+.evidence .gallery{grid-template-columns:1fr}
  .cart-study .zoom{padding:6px 6px 36px}
 }
+
+/* Keep the featured project's link visible on small screens, outside the model canvas. */
+.featured figcaption{position:static;align-items:flex-start;margin-top:12px;gap:4px}
+.featured figcaption:after{display:none}
+.hero .featured figcaption{display:flex}
+.featured figcaption span{display:block}
+
+/* The CAD poster is already framed to fill the card. */
+.cover.utensil img{transform:scale(1.10)}
+.card:hover .cover.utensil img{transform:scale(1.14)}

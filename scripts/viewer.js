@@ -13,7 +13,7 @@ function init(){
  const rim=new T.DirectionalLight(0xd3e5ff,2.1);rim.position.set(6,3,-3);scene.add(rim);
  scene.add(new T.HemisphereLight(0xf8fcff,0x8c9eaa,.78));
  const world=new T.Group(),part=new T.Group();world.add(part);scene.add(world);
- let yaw=0,pitch=0,amount=hero?1:0,goal=amount,active=false,manual=hero;
+ let yaw=0,pitch=0,amount=hero&&id!=='utensil'?1:0,goal=amount,active=false,manual=hero;
  let look=new T.Vector3(),zoom=1,objects=[],focused=null;
  if(isBench){
   bench(world);
@@ -86,7 +86,7 @@ function init(){
  }
  function resize(){
   let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  renderer.setSize(w,h,false);let ratio=w/h,H=isBench?Math.max(9.85,15.6/ratio):id==='bracket'?Math.max(hero?5.85:6.45,6.1/ratio):Math.max(5.45,6.9/ratio);
+  renderer.setSize(w,h,false);let ratio=w/h,H=isBench?Math.max(9.85,15.6/ratio):id==='bracket'?Math.max(hero?5.85:6.45,6.1/ratio):id==='utensil'?Math.max(3.4,6.25/ratio):Math.max(5.45,6.9/ratio);
   camera.top=H/2;camera.bottom=-H/2;camera.left=-H*ratio/2;camera.right=H*ratio/2;
   camera.updateProjectionMatrix();render()
  }
@@ -98,7 +98,7 @@ function init(){
   canvas.onlostpointercapture=()=>drag=null;
   canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;pitch+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;render()}};
   ctl.onclick=()=>{goal=goal>.5?0:1;manual=true;render()};
-  reset.onclick=()=>{yaw=pitch=0;goal=hero?1:0;manual=hero;render()};
+  reset.onclick=()=>{yaw=pitch=0;goal=hero&&id!=='utensil'?1:0;manual=hero;render()};
   if(!hero)window.addEventListener('scroll',()=>{
    if(manual||motion.matches)return;
    const r=document.querySelector('.mechanism').getBoundingClientRect();
@@ -110,10 +110,10 @@ function init(){
 }
 function startViewer(){try{init()}catch(error){console.warn('Using static project imagery.',error)}}
 if(el){
- if(['shelf','workshop'].includes(el.dataset.model)){
-  const script=document.createElement('script');
-  script.src=new URL('shelf-cad.js',document.currentScript.src).href;
-  script.onload=startViewer;
-  document.body.appendChild(script);
- }else startViewer();
+ const src=document.currentScript.src;
+ const load=name=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL(name,src).href;script.onload=resolve;script.onerror=reject;document.body.appendChild(script)});
+ const id=el.dataset.model, jobs=[];
+ if(['shelf','workshop'].includes(id))jobs.push(load('shelf-cad.js'));
+ if(['utensil','workshop'].includes(id))jobs.push(load('utensil-cad.js').then(()=>Promise.all(window.utensilCADParts.map(load))));
+ Promise.all(jobs).then(startViewer).catch(error=>console.warn('Using static project imagery.',error));
 }

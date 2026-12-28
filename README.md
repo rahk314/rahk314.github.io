@@ -2,7 +2,7 @@
 
 This branch contains the professional portfolio, seven project pages, and a 3D workbench. All pages, images, fonts and scripts are static. Publishing and DNS settings are unchanged.
 
-![Portfolio cover with an illustrative bracket assembly](assets/photos/share.webp)
+![Featured self-stabilizing utensil](assets/photos/utensil-cad-poster.webp)
 
 ## Preview the branch
 
@@ -29,3 +29,7 @@ Download this branch from GitHub using **Code → Download ZIP**. Extract it and
 ## HPC shelf
 
 The station uses 21 visible instances of eight meshes from Onshape, HPC Menstrual Shelf – Metric Units, Assembly 1. The cabinet is a single part. Hardware stays grouped by caster. Finishes and separation paths are for presentation. To refresh the geometry, export the same assembly as uncompressed GLB with Y up, medium resolution and hidden parts excluded. Run `node scripts/import-shelf.js /path/to/assembly.glb` and check the part names, placement and exploded view before committing. Only the converted mesh data is needed at runtime.
+
+## Self-stabilizing utensil
+
+The homepage, case study and 3D workbench use the Fusion assembly (v44), STEP export dated December 28, 2026. The 64 imported instances are grouped by subsystem for illustrative exploded motion. The browser renders tessellated CAD surfaces, not the native STEP or a dynamic stabilization simulation. To refresh, install CadQuery and NumPy in a Python environment, then run `python scripts/import-utensil.py /path/to/assembly.step assets/js`. Refresh the CAD poster and check the group assignments, framing, and exploded view before committing. Remove any outdated unused chunk files after conversion.

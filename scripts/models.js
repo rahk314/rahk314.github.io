@@ -1,4 +1,4 @@
-// The shelf uses Onshape geometry. Other studies and all explosion paths are illustrative.
+// The shelf and utensil use CAD geometry. Explosion paths and other models are illustrative.
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 const steel=0xa3abb6, silver=0xcbd0d7, black=0x272e39, blue=0x1242c8, orange=0xfd9135, white=0xf5f5ef, wood=0xbe8c5f, green=0x308980;
@@ -61,18 +61,24 @@ function bracket(g){
   g.rotation.set(.49,.73,-.47,'ZXY')
 }
 function utensil(g){
-  const axis=group(g);axis.rotation.z=Math.PI/2;
-  const shell=apart(group(axis,0,-.87,0),0,-.53,0);
-  cyl(shell,black,0,0,0,.46,2.47);ball(shell,black,0,-1.21,0,.457).scale.y=.54;
-  cyl(shell,steel,0,-1.18,0,.468,.04);cyl(shell,blue,0,1.2,0,.484,.11);
-  cyl(shell,black,0,1.35,0,.38,.21);cyl(shell,steel,0,1.56,0,.15,.22);
-  box(shell,steel,0,.59,.457,.19,.35,.04,.02);
-  ball(shell,green,0,.13,.46,.047);
-  const shaft=apart(group(axis,0,1.18,0),0,.25,0);cyl(shaft,silver,0,0,0,.079,1.1);cyl(shaft,blue,0,-.49,0,.18,.19);
-  const tip=apart(group(axis,0,2.14,0),0,.66,0);
-  ball(tip,silver,0,0,0,.57).scale.set(.33,1.32,.83);
-  ball(tip,steel,.082,.06,.042,.51).scale.set(.27,1.28,.78);
-  axis.rotation.y=.93;g.rotation.z=.33;g.scale.setScalar(.86)
+  const parts=window.utensilCAD;
+  if(!parts?.length)throw new Error('Missing Fusion CAD geometry');
+  const decode=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+  const groups=new Map();
+  const motion={'Housing':[0,-.63,-.2],'Spoon head':[.82,0,0],'Servo':[.24,1.06,0],'Drive coupling':[.43,.30,0],'Battery':[-.25,1.28,.22],'PCB':[-.22,-1.30,.25],'Electronics tray':[-.34,.46,.28],'Charging connector':[-.55,0,0],'Switch':[-.1,1.40,-.25]};
+  for(const [name,rgb,p,n,i,bytes] of parts){
+    if(!groups.has(name)){const unit=group(g);unit.name=name;groups.set(name,unit);apart(unit,...(motion[name]||[0,0,0]))}
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.BufferAttribute(Float32Array.from(decode(p,Int16Array),v=>v/10000),3));
+    geo.setAttribute('normal',new T.BufferAttribute(decode(n,Int8Array),3,true));
+    geo.setIndex(new T.BufferAttribute(decode(i,bytes===2?Uint16Array:Uint32Array),1));
+    const isMetal=name==='Spoon head'||name==='Drive coupling';
+    const color=new T.Color().setRGB(...rgb.map(v=>v/255),T.SRGBColorSpace);
+    const material=new T.MeshStandardMaterial({color,roughness:isMetal?.30:.50,metalness:isMetal?.78:.12});
+    const mesh=add(groups.get(name),geo,material,0,0,0);
+    mesh.name=name;
+  }
+  g.rotation.set(.47,-.22,.32,'ZXY');
 }
 function arm(g){
   const dark=0x384452,ice=0x82cfec;
