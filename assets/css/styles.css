@@ -301,3 +301,45 @@ dialog button{position:absolute;right:16px;top:16px;width:44px;height:44px;font-
  .sdr-checks{gap:12px}
  .sdr-checks article{padding:18px}
 }
+
+/* Control arm bracket: original design evidence with uncropped stress legends. */
+.bracket-study{padding:48px 0 38px}
+.bracket-study h2:not(:first-child){margin-top:44px}
+.bracket-study>p{margin:14px 0 24px;max-width:78ch;line-height:1.7}
+.bracket-inputs,.bracket-final{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.bracket-final>div,.bracket-study figure{min-width:0}
+.bracket-calc{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.bracket-study .zoom{width:100%;background:#fff;padding:10px 10px 38px;border:1px solid var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.bracket-study .zoom img{width:100%;height:auto;object-fit:contain;aspect-ratio:auto;max-height:none}
+.bracket-study .zoom svg{bottom:5px;right:7px;width:30px;height:30px;padding:6px}
+.bracket-study figcaption{font-size:14px;margin-top:10px;line-height:1.55;color:var(--dim)}
+.bracket-calc,.bracket-sweep article{background:var(--panel);border:1px solid var(--rule);border-radius:11px;padding:20px}
+.bracket-calc h3,.bracket-sweep h3,.bracket-final h3{font-size:20px;letter-spacing:-.025em;line-height:1.24}
+.bracket-equation{font:var(--mono);font-size:14px;line-height:1.6;margin-top:12px;color:var(--dim)}
+.bracket-calc strong,.bracket-fos strong{font-size:clamp(28px,4vw,38px);font-weight:650;line-height:1.2;letter-spacing:-.04em;color:var(--blue)}
+.bracket-calc p,.bracket-final p{margin:10px 0 0;line-height:1.65}
+.bracket-inputs .zoom img{height:clamp(220px,29vw,340px);object-fit:contain}
+.bracket-sweep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.bracket-sweep article{min-width:0;padding:14px}
+.bracket-fos{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.bracket-fos span{font-size:13px;color:var(--dim)}
+.bracket-sweep .zoom{padding:4px 4px 34px}
+.bracket-sweep .zoom img{aspect-ratio:1.65;object-fit:contain}
+.bracket-study .bracket-note{margin:12px 0 26px;color:var(--dim);font-size:14px}
+.bracket-final{padding-top:26px;border-top:1px solid var(--rule)}
+.bracket-specs{margin:18px 0 8px}
+.bracket-specs>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:11px 0}
+.bracket-specs dt{color:var(--dim)}
+.bracket-specs dd{text-align:right;font-weight:600;white-space:nowrap}
+.bracket-drawing{max-width:980px;margin-inline:auto}
+.bracket-drawing .zoom img{max-height:none}
+.bracket-study+.evidence{border-top:0}
+@media(max-width:740px){
+ .bracket-study{padding:28px 0 26px}
+ .bracket-study h2:not(:first-child){margin-top:34px}
+ .bracket-sweep,.bracket-inputs,.bracket-final{grid-template-columns:1fr;gap:18px}
+ .bracket-study .zoom{padding:6px 6px 34px}
+ .bracket-sweep article{padding:16px}
+ .bracket-study .bracket-sweep .zoom img{max-height:280px}
+ .bracket-specs>div{font-size:15px}
+}

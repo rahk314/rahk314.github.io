@@ -24,6 +24,30 @@ ${cartFigure('acceleration.png','Acceleration ramp with the tipping point marked
 <p>We expected the motor to turn more slowly under load. Our team chose 4-inch wheels to leave a speed margin for the physical run.</p></div>
 ${cartFigure('velocity.png','Simulated cart speed versus time for 6-inch wheels at 250 rpm','The 6-inch wheel simulation reaches 79 in/s within the 10-foot test distance. The timed run used 4-inch wheels.')}
 </div></section>`;
+// Original control arm bracket design-study figures, extracted from the October 2024 presentation.
+const bracketFigure=(file,alt,caption)=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../','bracket-study-'+file,alt)}${icon('expand')}</button><figcaption>${caption}</figcaption></figure>`;
+const bracketStudy=`<section class="bracket-study evidence">
+<h2>Design constraints &amp; loading<span>.</span></h2>
+<p>Vehicle geometry fixed the attachment pattern and the distance from the upright to the spherical bearing. I used these interfaces as the starting point for the CAD model.</p>
+<div class="bracket-calc"><div><h3>Vertical load calculation</h3><div class="bracket-equation">F = Gmg = 3 × 50 × 9.81</div><p>3g acceleration assumption · 50 kg supported mass · 1.5 target safety factor.</p></div><strong>1,471.5 N</strong></div>
+<div class="bracket-inputs">
+${bracketFigure('interface','Original side-view sketch showing the upright and spherical bearing spaced 1.5 inches apart','Interface sketch: the bearing center is 1.5 inches from the upright.')}
+${bracketFigure('load','CAD bracket with red arrows illustrating vertical loading at the bearing locations','The load case applied an upward force through the bearing locations.')}
+</div>
+<h2>FEA-driven optimization<span>.</span></h2>
+<p>The mounting-face study revealed why simply reducing thickness was not viable. All three thinner variants fell below the safety-factor target. These are the recorded results for the individual steel design iterations.</p>
+<div class="bracket-sweep">
+${[['015','0.15','0.54'],['010','0.10','0.40'],['005','0.05','0.11']].map(([file,t,f])=>`<article><h3>${t} in mounting face</h3><div class="bracket-fos"><strong>${f}</strong><span>Factor of safety</span></div>${bracketFigure('mount-'+file,'Von Mises stress plot for a '+t+' inch mounting face','Steel thickness study · Below the 1.5 target.')}</article>`).join('')}
+</div>
+<p class="bracket-note">Each plot has its own stress legend; compare the recorded safety factors rather than colors alone.</p>
+<div class="bracket-final">
+<div><h3>Optimized geometry</h3><p>The revised design retained a thicker mounting face and trimmed low-stress material from the two arms.</p><dl class="bracket-specs"><div><dt>Top &amp; bottom faces</dt><dd>0.18 in</dd></div><div><dt>Mounting face</dt><dd>0.215 in</dd></div><div><dt>Chamfers</dt><dd>2 × 0.05 in × 45°</dd></div><div><dt>Reported safety factor</dt><dd>≈1.5</dd></div></dl><p>The plotted maximum stress is 425.3 MPa against a 620.4 MPa yield strength (ratio ≈1.46). Results are from the steel simulation, not a physical load test.</p></div>
+${bracketFigure('optimized-fea','Final optimized alloy-steel bracket von Mises stress plot with preserved color scale and yield-strength marker','Final SolidWorks stress plot. The mounting face and transitions carry much of the load.')}
+</div>
+<h2>Technical drawing<span>.</span></h2>
+<p>The drawing communicates the mounting-hole pattern, tapered arm profile, overall dimensions and chamfer callout. Select it for an enlarged view of the original annotations.</p>
+<div class="bracket-drawing">${bracketFigure('drawing','Original dimensioned technical drawing with front, side, top and isometric views of the control arm bracket','Dimensioned engineering drawing from the October 2024 design study. All drawing dimensions are in inches.')}</div>
+</section>`;
 // Capstone engineering illustrations and performance estimates.
 const utensilFigure=(file,alt,caption)=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}"><img loading="lazy" decoding="async" src="../../assets/photos/utensil-sdr-${file}" alt="${escape(alt)}">${icon('expand')}</button><figcaption>${caption}</figcaption></figure>`;
 const utensilStudy=`<section class="sdr-study evidence">
@@ -131,7 +155,7 @@ for(let [i,p] of projects.entries()){
  <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">${p.id==='shelf'?'HPC shelf · Original Onshape assembly with illustrative exploded motion.':p.id==='utensil'?'Fusion 360 assembly (v44). Rotate to inspect or explode to reveal the internal components. Separation motion is illustrative.':p.id==='bracket'?'Illustrative 3D study · Bracket geometry is schematic.':'Illustrative 3D study · Geometry and motion are schematic.'}</p></div>
  <div class="story"><section><h2>My role</h2><p>${p.role}</p></section><section><h2>Design brief</h2><p>${p.brief}</p></section>
  ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
- ${p.id==='cell'?route:p.id==='cart'?cartStudy:p.id==='utensil'?utensilStudy:''}
+ ${p.id==='cell'?route:p.id==='cart'?cartStudy:p.id==='utensil'?utensilStudy:p.id==='bracket'?bracketStudy:''}
  ${p.photos.length?`<section class="evidence"><h2>${p.id==='cart'?'Building the cart':'Project gallery'}<span>.</span></h2><div class="gallery">${p.buildPhotos?.map(args=>cartFigure(...args)).join('')||''}${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
  ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}${(p.links||[]).map(([label,url])=>`<a class="button" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('up')}</a>`).join(' ')}</section>`:''}
  <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2>${[p.lesson].flat().map(paragraph=>'<p>'+paragraph+'</p>').join('')}</section></div>
