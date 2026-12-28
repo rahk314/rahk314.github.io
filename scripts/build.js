@@ -1,3 +1,4 @@
+import {clawStudy} from './claw-page.js';
 import {cellPage} from './cell-page.js';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {projects} from './projects.js';
@@ -156,13 +157,13 @@ for(let [i,p] of projects.entries()){
  <div class="story"><section><h2>My role</h2><p>${p.role}</p></section><section><h2>Design brief</h2><p>${p.brief}</p></section>
  ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
  ${p.id==='cart'?cartStudy:p.id==='utensil'?utensilStudy:p.id==='bracket'?bracketStudy:''}
- ${p.photos.length?`<section class="evidence"><h2>${p.id==='cart'?'Building the cart':'Project gallery'}<span>.</span></h2><div class="gallery">${p.buildPhotos?.map(args=>cartFigure(...args)).join('')||''}${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
+ ${p.id==='claw'?clawStudy({photo,icon,escape}):p.photos.length?`<section class="evidence"><h2>${p.id==='cart'?'Building the cart':'Project gallery'}<span>.</span></h2><div class="gallery">${p.buildPhotos?.map(args=>cartFigure(...args)).join('')||''}${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
  ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}${(p.links||[]).map(([label,url])=>`<a class="button" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('up')}</a>`).join(' ')}</section>`:''}
  <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2>${[p.lesson].flat().map(paragraph=>'<p>'+paragraph+'</p>').join('')}</section></div>
  ${p.pending?'<aside class="note">'+p.pending+'</aside>':''}`}
  <a href="../../${projectHref(next)}index.html" class="next"><span class="eyebrow">Next project</span><strong>${next.title} ${icon('right')}</strong></a>
  </article><dialog aria-label="Expanded project photo"><button aria-label="Close enlarged image">×</button><img alt=""><p></p></dialog>`;
- out(dir,layout(dir,p.title,p.summary,content,p.cover,true))
+ out(dir,layout(dir,p.title,p.summary,p.id==='claw'?content.replace(/^ +$/gm,''):content,p.cover,true))
 }
 const workshop=`<section class="shop"><a class="inline back" href="../index.html#work">${icon('back')} All projects</a><h1>3D workbench<span>.</span></h1><p>Select a model to inspect it, or jump to a case study below.</p>
 <div class="table" data-model="workshop" tabindex="0" role="region" aria-label="Interactive workbench"><canvas aria-label="Workbench with seven selectable engineering studies" role="img"></canvas>

@@ -424,3 +424,29 @@ dialog button{position:absolute;right:16px;top:16px;width:44px;height:44px;font-
  .cell-study .cell-final h2+p{margin-top:14px}
  .cell-detail{gap:14px}
 }
+
+/* ME360 claw machine */
+.claw-study .eyebrow{margin-bottom:13px}
+.claw-study p{line-height:1.72;margin-top:16px;max-width:810px}
+.claw-study h3{font-size:clamp(23px,2.2vw,31px)}
+.claw-pair,.claw-change,.claw-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,32px);margin-top:28px}
+.claw-change,.claw-row{margin-top:clamp(35px,4vw,58px);border-top:1px solid var(--rule);padding-top:clamp(35px,4vw,58px)}
+.claw-change{align-items:center;gap:5%}
+.claw-change .claw-pair{margin-top:0}
+.claw-study .zoom img{height:auto;aspect-ratio:1.43;object-fit:contain}
+.claw-study figcaption{font-size:14px;line-height:1.55;color:var(--dim);margin-top:11px}
+.claw-study figcaption strong{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+.claw-parts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.claw-change .zoom img,.claw-parts .zoom img{aspect-ratio:1}
+.claw-study .zoom svg{width:29px;height:29px;padding:6px;bottom:7px;right:7px}
+.claw-build .zoom img{aspect-ratio:1.55}
+@media(max-width:850px){
+ .claw-change{grid-template-columns:1fr;gap:24px}
+ .claw-parts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+}
+@media(max-width:620px){
+ .claw-study>.claw-pair,.claw-build{grid-template-columns:1fr;gap:26px}
+ .claw-study>.claw-pair .zoom img,.claw-build .zoom img{aspect-ratio:auto}
+ .claw-study figcaption{font-size:13px}
+ .claw-study figcaption strong{font-size:16px}
+}

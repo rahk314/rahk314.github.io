@@ -88,16 +88,15 @@ export const projects=[
 },
 {
  id:'claw',slug:'claw-machine',title:'Claw machine',short:'Claw',area:'Electromechanical design',status:'ME360 · Complete',
- cover:'claw-final',summary:'A joystick-operated gantry lowers a geared gripper into a laser-cut cabinet.',
- result:'X/Y motion · Stepper lift · Servo grip',role:'I worked on the mechanical layout and axis simulation, then integrated and tested the motion system with my team.',
+ cover:'claw-final',summary:'A player steers the claw over a piece of candy with a joystick, then presses a button to lower it. Inside the cabinet, a single servo closes both jaws.',
+ result:'X/Y motion · Stepper lift · Servo grip',role:'I worked on the mechanical layout and simulated the X and Y travel in SolidWorks. I then helped my team integrate the gantry, lift and gripper and test each motion on the prototype.',
  tools:['SolidWorks','Stepper drive','Laser cutting','Servo control'],
- stats:[['2','Horizontal stages'],['1','Stepper-driven lift'],['1','Servo driving both jaws']],
- brief:'Build a motion system that moves the claw in two horizontal directions, lifts and lowers it, and closes around a prize. The user controls the stages with a joystick and a drop button.',
- process:[['Support the gantry','A SolidWorks study checked X and Y travel. A carriage on the Y stage carries the smaller stepper motor and pulley that control the vertical motion.'],['Synchronize the jaws','A servo rotates one jaw and meshed gears move the other. This keeps both arms moving together with a single actuator.'],['Make assembly simpler','We replaced fasteners with slots at the X-axis end stop. A laser-cut cabinet and inclined chute guide prizes toward the player.']],
- outcome:'The team assembled and operated the machine, testing joystick motion, pulley lift and claw actuation. The completed cabinet brings all three subsystems together.',
- lesson:'Separating the motion checks made it possible to evaluate each drive before testing the full sequence.',
- photos:[['claw-final','The assembled cabinet, joystick controller and prize chute.']],
- pending:'An operating video and annotated gantry assembly are pending.'
+ stats:[['2','Axes for joystick positioning'],['1','Stepper motor for the lift'],['1','Servo for both jaws']],
+ brief:'For our ME360 assignment, we had to build a motion system with 2.5 degrees of freedom. The player could position the claw anywhere within its horizontal travel, but the drop button started the vertical motion. We added an independently driven grip, bringing our design to what we called 3.5 degrees of freedom.',
+ process:[['Moving the lift with the claw','Two parallel X-axis stages carry a crossbar. A carriage travels along that bar in Y and carries the smaller stepper motor. That keeps the pulley directly above the claw wherever the player moves it.'],['Getting the prize to the player','We recessed the floor to hold the candy and put a chute in one corner. Its sloped bottom lets a released prize slide out through the front of the cabinet.']],
+ outcome:'We tested joystick travel in X and Y, ran the stepper and pulley through the lift motion, and checked the jaws separately. We then operated the assembled machine with the controls mounted on the front panel.',
+ lesson:'I learned to test the motions in the same order I would troubleshoot them. If the claw missed a prize, I could check where the carriage stopped, how far the cord unwound and whether the jaws closed together.',
+ photos:[['claw-final','Completed claw machine with a suspended gripper, candy tray, joystick and prize chute.']]
 },
 {
  id:'thermal',slug:'transient-heat-transfer',title:'Transient heat transfer',short:'Thermal lab',area:'Simulation',status:'ME419 · Analysis study',
