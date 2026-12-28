@@ -1,4 +1,4 @@
-// These miniature studies explain the mechanism. Dimensions and hardware are illustrative.
+// The shelf uses Onshape geometry. Other studies and all explosion paths are illustrative.
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 const steel=0xa3abb6, silver=0xcbd0d7, black=0x272e39, blue=0x1242c8, orange=0xfd9135, white=0xf5f5ef, wood=0xbe8c5f, green=0x308980;
@@ -84,12 +84,36 @@ function arm(g){
   for(let k of [-1,1])box(hand,black,k*.13,-.13,0,.075,.3,.16);g.rotation.set(.27,-.48,0)
 }
 function shelf(g){
-  box(g,wood,0,0,-.48,3.52,2.64,.1);
-  for(let i of [-1,1]){apart(box(g,wood,i*1.74,0,0,.1,2.69,1.12),i*.41,0,0);apart(box(g,white,0,i*1.34,0,3.64,.1,1.2),0,i*.42,0)}
-  box(g,wood,0,.1,0,3.45,.09,1.05);
-  for(let j=0;j<3;j++){let door=group(g,(j-1)*1.13,-.62,.57);box(door,0x616970,0,0,0,1.095,1.27,.06);box(door,silver,.38,.3,.08,.057,.3,.065);apart(door,0,0,.36+j*.33)}
-  for(let j=0;j<5;j++)box(g,white,-1.13+j*.56,.72,0,.06,1.18,1);
-  g.rotation.set(.29,-.54,0)
+  const {meshes,instances}=window.shelfCAD;
+  const decode=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+  const geometry=new Map();
+  for(const [key,[p,n,i]] of Object.entries(meshes)){
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.BufferAttribute(Float32Array.from(decode(p,Int16Array),v=>v/20000),3));
+    geo.setAttribute('normal',new T.BufferAttribute(decode(n,Int8Array),3,true));
+    geo.setIndex(new T.BufferAttribute(decode(i,Uint16Array),1));
+    geometry.set(key,geo);
+  }
+  const assembly=group(g), glass=new T.MeshStandardMaterial({color:0x9ccfe7,transparent:true,opacity:.36,roughness:.21,depthWrite:false});
+  const finishes={'Shelf':0xd5b589,'Sliding Door':0xa8774f,'Lid Frame':0xb98b60,'Lid Window':glass,'Divider':0xcc9d6d};
+  for(const [key,matrix] of instances){
+    const unit=group(assembly);
+    const mesh=add(unit,geometry.get(key),finishes[key]??(key.startsWith('wTM')?black:steel),0,0,0);
+    mesh.name=key;mesh.applyMatrix4(new T.Matrix4().fromArray(matrix));
+    const c=new T.Box3().setFromObject(mesh,true).getCenter(new T.Vector3());
+    // Travel is in meters in the exported assembly frame. Keep each caster together.
+    switch(key){
+      case 'Shelf':break;
+      case 'Lid Window':apart(unit,0,.43,0);break;
+      case 'Lid Frame':apart(unit,0,.29,0);break;
+      case 'Divider':apart(unit,(c.x-.367)*.13,.145,0);break;
+      case 'Sliding Door':apart(unit,c.x<.367?-.21:.21,0,c.x<.367?.43:.26);break;
+      default:apart(unit,c.x<.367?-.06:.06,-.18,c.z<-.365?-.035:.035);
+    }
+  }
+  const center=new T.Box3().setFromObject(assembly,true).getCenter(new T.Vector3());
+  assembly.position.copy(center).multiplyScalar(-1);
+  g.rotation.set(.31,-.51,0);
 }
 function claw(g){
   box(g,wood,0,-1.43,0,3.3,.25,2.44);for(let x of [-1.48,1.48])for(let z of [-1,1])box(g,steel,x,.1,z,.1,3,.1);

@@ -41,9 +41,9 @@ function model(p,hero=false){
  const r=hero?'':'../../';
  return `<div data-model="${p.id}" class="model ${hero?'hero-model':''}">
  <div class="plot">${photo(r,hero?'hero':p.cover,hero?'Illustrative exploded control arm bracket assembly':p.title,hero)}
- <canvas tabindex="0" role="img" aria-label="Illustrative 3D model of ${p.title}. Drag or use arrow keys to rotate."></canvas>
+ <canvas tabindex="0" role="img" aria-label="${p.id==='shelf'?'Onshape':'Illustrative'} 3D model of ${p.title}. Drag or use arrow keys to rotate."></canvas>
  </div><div class="modelbar"><span class="hint">${icon('move')} Drag to rotate</span><button class="assembly">Explode</button><button class="reset" aria-label="Reset model view" title="Reset view">${icon('rotate')}</button></div>
- ${hero?'':'<span class="readout">Illustrative model</span>'}</div>`
+ ${hero?'':p.id==='shelf'?'<span class="readout">Onshape assembly</span>':'<span class="readout">Illustrative model</span>'}</div>`
 }
 const metric=a=>'<dl class="metrics">'+a.map(([n,l])=>'<div><dt>'+n+'</dt><dd>'+l+'</dd></div>').join('')+'</dl>';
 const card=p=>`<a class="card" href="${projectHref(p)}index.html"><div class="cover ${p.id}">${photo('',p.id==='utensil'?'utensil':p.cover,'')}</div><div class="meta">${p.area} ${icon('up')}</div><h3>${p.title}</h3><p>${p.result}</p></a>`;
@@ -80,7 +80,7 @@ for(let [i,p] of projects.entries()){
  <div class="heading"><div><div class="eyebrow">${p.status}</div><h1>${p.title}<span>.</span></h1><p>${p.summary}</p>${tags(p.tools)}</div>
  ${photo('../../',p.cover,p.photos.find(f=>f[0]===p.cover)?.[1]||'Illustrative thermal geometry with incoming flow',true)}</div>
  ${metric(p.stats)}
- <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">Illustrative 3D study · Geometry and motion are schematic.</p></div>
+ <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">${p.id==='shelf'?'HPC shelf · Original Onshape assembly with illustrative exploded motion.':'Illustrative 3D study · Geometry and motion are schematic.'}</p></div>
  <div class="story"><section><h2>My role</h2><p>${p.role}</p></section><section><h2>Design brief</h2><p>${p.brief}</p></section>
  ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
  ${p.id==='cell'?route:''}
@@ -96,6 +96,6 @@ const workshop=`<section class="shop"><a class="inline back" href="../index.html
 <div class="table" data-model="workshop" tabindex="0" role="region" aria-label="Interactive workbench"><canvas aria-label="Workbench with seven selectable engineering studies" role="img"></canvas>
 <div class="pins">${projects.map(p=>`<button class="pin" data-item="${p.id}" data-href="../${projectHref(p)}index.html" data-desc="${escape(p.result)}">${p.short}</button>`).join('')}</div>
 <div hidden class="work-info"><button class="all">← Workbench</button><a href="../index.html#work">View project</a><p></p></div></div>
-<p class="caption">All models are simplified illustrations. See the case studies for actual hardware and test results.</p>
+<p class="caption">The hygiene station uses the original Onshape assembly. Other models are simplified illustrations. See the case studies for actual hardware and test results.</p>
 <div class="bench-list">${projects.map(p=>`<a href="../${projectHref(p)}index.html">${p.title} ${icon('up')}</a>`).join('')}</div></section>`;
 out('workshop/',layout('workshop/','3D workbench','Explore seven mechanical engineering projects as interactive 3D models.',workshop,'share',true));

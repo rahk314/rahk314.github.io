@@ -25,3 +25,7 @@ Download this branch from GitHub using **Code → Download ZIP**. Extract it and
 - Check COMSOL setup and add the actual plots, boundary conditions and errors. The colored sphere is an illustration.
 - Confirm the bracket baseline mass and design load case. The 3D hardware is illustrative. Add the claw machine video and assembly annotations when ready.
 - Check on a real touch device. Test the menu, gallery, PDF links, workbench, and keyboard navigation before merging. Canonical and social URLs point to the eventual production domain.
+
+## HPC shelf
+
+The station uses 21 visible instances of eight meshes from Onshape, HPC Menstrual Shelf – Metric Units, Assembly 1. The cabinet is a single part. Hardware stays grouped by caster. Finishes and separation paths are for presentation. To refresh the geometry, export the same assembly as uncompressed GLB with Y up, medium resolution and hidden parts excluded. Run `node scripts/import-shelf.js /path/to/assembly.glb` and check the part names, placement and exploded view before committing. Only the converted mesh data is needed at runtime.

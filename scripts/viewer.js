@@ -22,7 +22,7 @@ function init(){
    let model=new T.Group(),base=new T.Group();builders[btn.dataset.item](model);base.add(model);world.add(base);
    const b=new T.Box3().setFromObject(model),v=b.getSize(new T.Vector3()),k=Math.min(2.32/v.x,2.15/v.y,1.91/v.z);
    model.position.sub(b.getCenter(new T.Vector3()));base.scale.setScalar(k);base.position.set(positions[i][0],-1.09+v.y*k/2,positions[i][1]);
-   const entry={btn,model,base,height:v.y*k};objects.push(entry);
+   const entry={btn,model,base,height:v.y*k,restY:base.position.y,lift:btn.dataset.item==='shelf'?.24*k:0};objects.push(entry);
    btn.onclick=()=>choose(entry);
   });
   camera.position.set(3.8,10.2,15);camera.lookAt(0,-1.15,0);
@@ -37,7 +37,7 @@ function init(){
   canvas.addEventListener('click',event=>{if(focused)return;const obj=pick(event);if(obj)choose(obj)});
   
  }else{
-  builders[id](part);camera.position.z=14;
+  builders[id](part);if(id==="shelf"){part.scale.setScalar(2.41);part.position.set(.14,-.18,0)}camera.position.z=14;
  }
  function choose(item){
   const previous=focused;focused=item; active=true;start=performance.now();from=zoom;origin.copy(look);
@@ -47,16 +47,23 @@ function init(){
   else previous?.btn.focus({preventScroll:true});
   render();
  }
- let frame=0,ready=false,start=0,origin=new T.Vector3(),from=1;
+ let lastDraw=0,frame=0,ready=false,start=0,origin=new T.Vector3(),from=1;
  function render(){if(!frame)frame=requestAnimationFrame(draw)}
  function draw(now){
   frame=0;
   if(isBench){
    if(active){
     let t=motion.matches?1:Math.min((now-start)/780,1);t=t*t*(3-2*t);
-    zoom=T.MathUtils.lerp(from,focused?2.5:1,t);look.copy(origin).lerp(focused?focused.base.position:new T.Vector3(),t);
+    zoom=T.MathUtils.lerp(from,focused?2.5:1,t);const target=focused?focused.base.position.clone():new T.Vector3();
+    if(focused)target.y=focused.restY+focused.lift;
+    look.copy(origin).lerp(target,t);
     camera.position.set(3.8,10.2,15).add(look);camera.lookAt(look.x,look.y-1.15*(1-(zoom-1)/1.5),look.z);
-    for(const obj of objects){obj.base.visible=!focused||obj===focused||zoom<1.65;explode(obj.model,obj===focused?(zoom-1)/1.5:0)}
+    for(const obj of objects){
+     const progress=obj===focused?(zoom-1)/1.5:0;
+     obj.base.visible=!focused||obj===focused||zoom<1.65;
+     obj.base.position.y=obj.restY+obj.lift*progress;
+     explode(obj.model,progress);
+    }
     if(t<1)render();else active=false;
    }
    camera.zoom=zoom;camera.updateProjectionMatrix();camera.updateMatrixWorld();
@@ -65,8 +72,11 @@ function init(){
     obj.btn.style.left=(pt.x+1)*50+'%';obj.btn.style.top=(1-pt.y)*50+'%';
    }
   }else{
-   amount=motion.matches?goal:amount+(goal-amount)*.155;
-   if(Math.abs(amount-goal)>.002)render();else amount=goal;
+   const elapsed=lastDraw?now-lastDraw:0;
+   const blend=id==='shelf'?1-Math.exp(-elapsed/115):.155;
+   amount=motion.matches?goal:amount+(goal-amount)*blend;
+   lastDraw=now;
+   if(Math.abs(amount-goal)>.002)render();else {amount=goal;lastDraw=0;}
    explode(part,amount);world.rotation.set(pitch,yaw,0,'YXZ');
    ctl.textContent=goal>.5?'Assemble':'Explode';
    if(!hero)el.querySelector('.readout').textContent=Math.round(amount*100)+'% exploded';
@@ -98,4 +108,12 @@ function init(){
  canvas.addEventListener('webglcontextlost',()=>el.classList.remove('ready'));
  new ResizeObserver(resize).observe(canvas);resize();
 }
-if(el)try{init()}catch(error){console.warn('Using static project imagery.',error)}
+function startViewer(){try{init()}catch(error){console.warn('Using static project imagery.',error)}}
+if(el){
+ if(['shelf','workshop'].includes(el.dataset.model)){
+  const script=document.createElement('script');
+  script.src=new URL('shelf-cad.js',document.currentScript.src).href;
+  script.onload=startViewer;
+  document.body.appendChild(script);
+ }else startViewer();
+}
