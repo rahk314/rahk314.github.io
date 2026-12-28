@@ -24,11 +24,11 @@ ${cartFigure('acceleration.png','Acceleration ramp with the tipping point marked
 <p>We expected the motor to turn more slowly under load. Our team chose 4-inch wheels to leave a speed margin for the physical run.</p></div>
 ${cartFigure('velocity.png','Simulated cart speed versus time for 6-inch wheels at 250 rpm','The 6-inch wheel simulation reaches 79 in/s within the 10-foot test distance. The timed run used 4-inch wheels.')}
 </div></section>`;
-// Verified engineering evidence from the ME460 System Definition Review, December 6, 2026.
+// Capstone engineering illustrations and performance estimates.
 const utensilFigure=(file,alt,caption)=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}"><img loading="lazy" decoding="async" src="../../assets/photos/utensil-sdr-${file}" alt="${escape(alt)}">${icon('expand')}</button><figcaption>${caption}</figcaption></figure>`;
 const utensilStudy=`<section class="sdr-study evidence">
 <h2>System architecture<span>.</span></h2>
-<p>The capstone uses two complementary subsystems. The CAD views below show the active utensil and passive elbow brace as defined at the System Definition Review.</p>
+<p>The capstone uses two complementary subsystems. The CAD views below show the active utensil and passive elbow brace.</p>
 <div class="sdr-grid sdr-mechanical">
 <article><h3>Active roll stabilization</h3>
 ${utensilFigure('section.webp','CAD section view of the active utensil showing the servo, battery, PCB and shaft','Section view: the servo sits near the head, the battery and PCB are supported inside the handle, and the shaft couples the actuator to the bowl.')}
@@ -39,22 +39,21 @@ ${utensilFigure('brace.webp','CAD assembly of the passive hinged arm brace with 
 </div>
 <h2>Electrical &amp; control integration<span>.</span></h2>
 <div class="sdr-grid sdr-diagrams">
-${utensilFigure('power.png','SDR power-flow diagram showing USB supply, charger, pogo pins, battery, regulator, controller, IMU and servo','Power flow: the battery rail supplies the servo, while an AP2112K regulator supplies 3.3 V to the controller and IMU. A drop-in charging dock is proposed.')}
-${utensilFigure('control.png','SDR information-flow diagram showing the battery, IMU, ESP32, servo feedback and LED','Information flow: IMU motion data feed the controller; the servo receives corrective position commands and returns feedback. The LED indicates device status.')}
+${utensilFigure('power.png','Power-flow diagram showing USB supply, charger, pogo pins, battery, regulator, controller, IMU and servo','Power flow: the battery rail supplies the servo, while an AP2112K regulator supplies 3.3 V to the controller and IMU. A drop-in charging dock is proposed.')}
+${utensilFigure('control.png','Information-flow diagram showing the battery, IMU, ESP32, servo feedback and LED','Information flow: IMU motion data feed the controller; the servo receives corrective position commands and returns feedback. The LED indicates device status.')}
 </div>
 <div class="sdr-board">
 ${utensilFigure('pcb.webp','3D render of the custom utensil printed circuit board','Custom PCB 3D model showing the ESP32 module, connectors and onboard components.')}
-${utensilFigure('pcb-layout.png','Printed circuit board layout with antenna keep-out zone and routed traces','PCB layout from the design review, including the antenna keep-out zone.')}
+${utensilFigure('pcb-layout.png','Printed circuit board layout with antenna keep-out zone and routed traces','PCB layout showing the routed traces and antenna keep-out zone.')}
 </div>
 <h2>Engineering checks<span>.</span></h2>
 <p>These values are preliminary design calculations and recorded component-level measurements, not integrated-system performance claims.</p>
 <div class="sdr-checks">
 <article><span class="sdr-value">2.24×</span><h3>Estimated torque margin</h3><p>At the nominal 3.7 V battery voltage, the estimated margin is 2.24 relative to a calculated 0.016 N·m requirement for a 45 g loaded head, 8 Hz disturbance and 5° rotational amplitude. Verify under actual load.</p></article>
-<article><span class="sdr-value">2.44</span><h3>Preliminary shaft safety factor</h3><p>For the proposed 5 mm 316L shaft under a 10 N load; the reported factor is 4.41 at 5 N. Material and assembly interfaces remain subject to confirmation.</p></article>
+<article><span class="sdr-value">2.44</span><h3>Preliminary shaft safety factor</h3><p>For the proposed 5 mm 316L shaft under a 10 N load; the calculated factor is 4.41 at 5 N. Material and assembly interfaces remain subject to confirmation.</p></article>
 <article><span class="sdr-value">3.02 h</span><h3>Estimated runtime</h3><p>The 1,000 mAh battery calculation uses approximately 130 mA average current under a recorded simulated tremor condition (~500 mg), limited usable capacity and a 20% derating. Estimated dock recharge is 1.47 h.</p></article>
-<article><span class="sdr-value">$186.58</span><h3>Estimated manufacturing cost</h3><p>$90.25 for the utensil and $96.33 for the brace. Approximately 55% of the approved $500 development budget was allocated at the SDR; costs remain provisional.</p></article>
+<article><span class="sdr-value">$186.58</span><h3>Estimated manufacturing cost</h3><p>$90.25 for the utensil and $96.33 for the brace. Approximately 55% of the approved $500 development budget has been allocated; costs remain provisional.</p></article>
 </div>
-<p class="sdr-source">Source: team System Definition Review, BU ME460, December 6, 2026. CAD views and diagrams are from the report. All estimates are identified as such.</p>
 </section>`;
 function layout(dir,title,description,body,share='share',viewer=false){
  const r='../'.repeat(dir.split('/').length-1),url='https://rahulk.io/'+dir;
