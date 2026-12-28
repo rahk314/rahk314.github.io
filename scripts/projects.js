@@ -38,17 +38,13 @@ export const projects=[
  pending:'The interactive 3D model is schematic. The design-study plots and technical drawing above come from the original engineering work.'
 },
 {
- id:'cell',slug:'manufacturing-cell',title:'Automated manufacturing cell',short:'Robot cell',area:'Automation',status:'ME345 · Fall 2026',
- cover:'mfgcell-cell',summary:'Three robots and two CNC mills produce and assemble a two-part clay shaping tool.',
- result:'Parallel machining · Robotic assembly',role:'I worked on programming and coordinating the cell, then analyzed the production sequence, cycle time and work in process using our team’s run data.',
- tools:['Python','BUMES','UR5','CAM','Haas Mini Mill'],
- stats:[['3','UR5 robotic stations'],['2','Parallel milling operations'],['1','Top setup per part']],
- brief:'The team designed a tool for children who find it difficult to roll consistent clay spheres. A pair of HDPE halves forms four channels. A robot has to align the halves without a person correcting their position.',
- process:[['Simplify the setup','The first drilling approach put features close to the vise jaws. Moving the cuts to a single top setup for each half reduced handling and improved access.'],['Match geometry to tooling','Sizing the small channels around a quarter-inch ball end mill allowed a single pass. A Flow toolpath with a 0.0625-inch step-over smoothed ridges left by the Parallel strategy.'],['Coordinate the cell','Edie and Mary machine the pin and slot halves in parallel. The transport loop carries both parts to Rosie for assembly. I used resource timelines and work-in-process records to examine the time between cycles.']],
- outcome:'The team produced an interlocking tool that rolls one large and three small spheres. The routing below shows how the two machining operations feed a common assembly station.',
- lesson:'Staging the next blank before the cut finishes could shorten idle time between milling cycles. Confirm the benefit by timing consecutive completed units after the cell reaches steady operation.',
- photos:[['mfgcell-cell','A UR5 robot on its linear slide next to the Haas Mini Mill.'],['mfgcell-tool','The assembled HDPE tool and clay animals made from the rolled spheres.']],
- pending:'Final run count, steady-state cycle time, utilization and the measured WIP chart still need verification.'
+ id:'cell',slug:'manufacturing-cell',title:'Automated manufacturing cell',short:'Robot cell',area:'Automation',status:'ME345 · Boston University · Fall 2026',
+ cover:'mfgcell-cell',summary:'Our team programmed three UR5 robots and two Haas Mini Mills to turn blocks of plastic into a clay roller for children with limited fine motor control.',
+ result:'4 clay rollers in 37 min 52 s · Robotic assembly',
+ role:'I helped program and coordinate the cell, checked how machining and positioning errors could affect assembly, and used our run data to track cycle time and work in process.',
+ tools:['Python','BUMES','UR5','Fusion CAM','Haas Mini Mill'],
+ stats:[['4 of 4','Tools passed both fit checks'],['6.34','Tools per hour in the final run'],['86.6%','Of theoretical capacity']],
+ photos:[['mfgcell-cell','A UR5 robot on its linear slide beside a Haas Mini Mill in the Boston University lab.']]
 },
 {
  id:'shelf',slug:'hygiene-product-station',title:'Hygiene product station',short:'Station',area:'Design for manufacture',status:'HerPower Collective · Installed',

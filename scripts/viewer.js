@@ -1,3 +1,4 @@
+import {startCell} from './cell.js';
 import * as T from 'three';
 import {builders,explode,studio,bench} from './models.js';
 const el=document.querySelector('[data-model]');
@@ -108,7 +109,7 @@ function init(){
  canvas.addEventListener('webglcontextlost',()=>el.classList.remove('ready'));
  new ResizeObserver(resize).observe(canvas);resize();
 }
-function startViewer(){try{init()}catch(error){console.warn('Using static project imagery.',error)}}
+function startViewer(){try{if(el.dataset.model==='cell')return startCell(el);init()}catch(error){console.warn('Using static project imagery.',error)}}
 if(el){
  const src=document.currentScript.src;
  const load=name=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL(name,src).href;script.onload=resolve;script.onerror=reject;document.body.appendChild(script)});

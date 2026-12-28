@@ -1,3 +1,4 @@
+import {cellPage} from './cell-page.js';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {projects} from './projects.js';
 const email='rahulkumar314.rk@gmail.com',linkedin='https://linkedin.com/in/rahulkumar314',pdf='assets/Rahul_Kumar_Resume_MechE.pdf';
@@ -145,21 +146,20 @@ ${metric([['69%','Less rotational spillage in V1 testing'],['30%','Lighter contr
 <p>I checked installations against piping and instrumentation diagrams, flagged discrepancies for design corrections, and managed equipment tagging and inspections at a new LNG facility.</p></article></div></section>
 <section class="section" id="skills"><h2>Technical skills<span>.</span></h2><div class="skills">${skills.map(([skill,tools,i])=>`<article><h3>${skill}</h3><p>${tools}</p><a class="inline" href="${i===-1?'#experience':projectHref(projects[i])+'index.html'}">${i===-1?'SharkNinja':projects[i].title} ${icon('right')}</a></article>`).join('')}</div></section>`;
 out('',layout('','Mechanical Engineering Portfolio','Mechanical engineering at Boston University. Explore Rahul Kumar’s prototypes, manufacturing projects and internships at SharkNinja and Eversource.',home,'share',true));
-const route='<figure class="flow"><div><b>Edie · Pin half</b><b>Mary · Slot half</b></div><span>→</span><b>Rosie · Assembly</b><span>→</span><b>Finished tool</b><figcaption>Two machining stations feed one robotic assembly station via the transport loop.</figcaption></figure>';
 for(let [i,p] of projects.entries()){
  const dir=projectHref(p),next=projects[(i+1)%projects.length];
  const content=`<article class="study"><a class="back inline" href="../../index.html#work">${icon('back')} All projects</a>
  <div class="heading"><div><div class="eyebrow">${p.status}</div><h1>${p.title}<span>.</span></h1><p>${p.summary}</p>${tags(p.tools)}</div>
  ${photo('../../',p.cover,p.photos.find(f=>f[0]===p.cover)?.[1]||'Illustrative thermal geometry with incoming flow',true)}</div>
  ${metric(p.stats)}
- <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">${p.id==='shelf'?'HPC shelf · Original Onshape assembly with illustrative exploded motion.':p.id==='utensil'?'Fusion 360 assembly (v44). Rotate to inspect or explode to reveal the internal components. Separation motion is illustrative.':p.id==='bracket'?'Illustrative 3D study · Bracket geometry is schematic.':'Illustrative 3D study · Geometry and motion are schematic.'}</p></div>
+ ${p.id==='cell'?cellPage(p,{photo,icon,escape}):`<section class="mechanism"><div class="sticky">${model(p)}<p class="caption">${p.id==='shelf'?'HPC shelf · Original Onshape assembly with illustrative exploded motion.':p.id==='utensil'?'Fusion 360 assembly (v44). Rotate to inspect or explode to reveal the internal components. Separation motion is illustrative.':p.id==='bracket'?'Illustrative 3D study · Bracket geometry is schematic.':'Illustrative 3D study · Geometry and motion are schematic.'}</p></div>
  <div class="story"><section><h2>My role</h2><p>${p.role}</p></section><section><h2>Design brief</h2><p>${p.brief}</p></section>
  ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
- ${p.id==='cell'?route:p.id==='cart'?cartStudy:p.id==='utensil'?utensilStudy:p.id==='bracket'?bracketStudy:''}
+ ${p.id==='cart'?cartStudy:p.id==='utensil'?utensilStudy:p.id==='bracket'?bracketStudy:''}
  ${p.photos.length?`<section class="evidence"><h2>${p.id==='cart'?'Building the cart':'Project gallery'}<span>.</span></h2><div class="gallery">${p.buildPhotos?.map(args=>cartFigure(...args)).join('')||''}${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
  ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}${(p.links||[]).map(([label,url])=>`<a class="button" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('up')}</a>`).join(' ')}</section>`:''}
  <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2>${[p.lesson].flat().map(paragraph=>'<p>'+paragraph+'</p>').join('')}</section></div>
- ${p.pending?'<aside class="note">'+p.pending+'</aside>':''}
+ ${p.pending?'<aside class="note">'+p.pending+'</aside>':''}`}
  <a href="../../${projectHref(next)}index.html" class="next"><span class="eyebrow">Next project</span><strong>${next.title} ${icon('right')}</strong></a>
  </article><dialog aria-label="Expanded project photo"><button aria-label="Close enlarged image">×</button><img alt=""><p></p></dialog>`;
  out(dir,layout(dir,p.title,p.summary,content,p.cover,true))
