@@ -86,7 +86,7 @@ for(let [i,p] of projects.entries()){
  ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
  ${p.id==='cell'?route:''}
  ${p.photos.length?`<section class="evidence"><h2>Project gallery<span>.</span></h2><div class="gallery">${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
- ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}</section>`:''}
+ ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}${(p.links||[]).map(([label,url])=>`<a class="button" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('up')}</a>`).join(' ')}</section>`:''}
  <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2>${[p.lesson].flat().map(paragraph=>'<p>'+paragraph+'</p>').join('')}</section></div>
  ${p.pending?'<aside class="note">'+p.pending+'</aside>':''}
  <a href="../../${projectHref(next)}index.html" class="next"><span class="eyebrow">Next project</span><strong>${next.title} ${icon('right')}</strong></a>
