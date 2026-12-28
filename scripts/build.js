@@ -1,0 +1,101 @@
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {projects} from './projects.js';
+const email='rahulkumar314.rk@gmail.com',linkedin='https://linkedin.com/in/rahulkumar314',pdf='assets/Rahul_Kumar_Resume_MechE.pdf';
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const out=(dir,data)=>{if(dir)mkdirSync(dir,{recursive:true});writeFileSync(dir+'index.html',data)};
+const paths={up:'M5 19 19 5M5 5h14v14',down:'M12 4v16M5 13l7 7 7-7',back:'M20 12H4m7-7-7 7 7 7',right:'M4 12h16m-7-7 7 7-7 7',save:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',box:'m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 4l9 5',rotate:'M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6',menu:'M3 8h18M3 16h18',expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',mail:'M3 5h18v14H3zM4 6l8 7 8-7',move:'M10 5a8 8 0 1 0 7 1M10 2v6l-6-3'};
+const icon=k=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+const projectHref=p=>'projects/'+p.slug+'/';
+const photo=(root,file,alt,priority=false)=>'<img '+(priority?'fetchpriority="high"':'loading="lazy" decoding="async"')+' src="'+root+'assets/photos/'+file+'.webp" alt="'+escape(alt)+'">';
+const tags=tools=>'<ul class="tags">'+tools.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+function layout(dir,title,description,body,share='share',viewer=false){
+ const r='../'.repeat(dir.split('/').length-1),url='https://rahulk.io/'+dir;
+ const top=(key,txt)=>'<a href="'+r+'index.html#'+key+'">'+txt+'</a>';
+ return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escape(title)} · Rahul Kumar</title>
+<meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${url}"><link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="${escape(title)} · Rahul Kumar"><meta property="og:description" content="${escape(description)}">
+<meta property="og:type" content="website"><meta property="og:url" content="${url}">
+<meta property="og:image" content="https://rahulk.io/assets/photos/${share}.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf8">
+<link rel="stylesheet" href="${r}assets/css/styles.css">
+<script defer src="${r}assets/js/site.js" ${viewer?'data-viewer="'+r+'assets/js/viewer.js"':''}></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="${r}index.html"><img width="36" height="36" alt="" src="${r}assets/favicon.svg">Rahul Kumar</a>
+<button aria-label="Menu" aria-expanded="false" aria-controls="nav" class="menu">${icon('menu')}</button>
+<nav aria-label="Main" id="nav">${top('work','Projects')}${top('experience','Experience')}${top('skills','Skills')}${top('contact','Contact')}<a class="bench-link" href="${r}workshop/index.html">${icon('box')} 3D Workbench</a></nav>
+<a class="resume" href="${r+pdf}" download>Résumé ${icon('save')}</a>
+</div></header>
+<main id="main" class="wrap">${body}</main>
+<footer class="wrap" id="contact"><div class="foot"><div><span class="eyebrow">Contact</span><h2>Get in touch<span>.</span></h2></div><div><a href="mailto:${email}">${email} ${icon('up')}</a><a href="${linkedin}">LinkedIn ${icon('up')}</a><a download href="${r+pdf}">Download résumé ${icon('save')}</a></div></div>
+<div class="bottom"><span>© Rahul Kumar · Boston, MA</span><a href="#main">Back to top ↑</a></div></footer>
+</body></html>\n`
+}
+function model(p,hero=false){
+ const r=hero?'':'../../';
+ return `<div data-model="${p.id}" class="model ${hero?'hero-model':''}">
+ <div class="plot">${photo(r,hero?'hero':p.cover,hero?'Illustrative exploded control arm bracket assembly':p.title,hero)}
+ <canvas tabindex="0" role="img" aria-label="Illustrative 3D model of ${p.title}. Drag or use arrow keys to rotate."></canvas>
+ </div><div class="modelbar"><span class="hint">${icon('move')} Drag to rotate</span><button class="assembly">Explode</button><button class="reset" aria-label="Reset model view" title="Reset view">${icon('rotate')}</button></div>
+ ${hero?'':'<span class="readout">Illustrative model</span>'}</div>`
+}
+const metric=a=>'<dl class="metrics">'+a.map(([n,l])=>'<div><dt>'+n+'</dt><dd>'+l+'</dd></div>').join('')+'</dl>';
+const card=p=>`<a class="card" href="${projectHref(p)}index.html"><div class="cover ${p.id}">${photo('',p.id==='utensil'?'utensil':p.cover,'')}</div><div class="meta">${p.area} ${icon('up')}</div><h3>${p.title}</h3><p>${p.result}</p></a>`;
+const skills=[
+ ['Design & CAD','SolidWorks, Onshape, Fusion 360, GD&T',1],
+ ['Simulation','FEA, motion analysis, COMSOL',6],
+ ['Manufacturing','HSMWorks, CNC milling, 3D printing, DFM',3],
+ ['Mechatronics','ESP32, Arduino, IMUs, motor control',0],
+ ['Automation','UR5 robots, BUMES, Python, CAM',2],
+ ['Quality & validation','Root cause analysis, SPC, test fixtures',-1]];
+const home=`<section class="hero"><div class="intro"><div class="eyebrow"><i></i> Mechanical engineering</div>
+<h1>Rahul Kumar<span>.</span></h1>
+<p>I design, build, and test mechanical systems, from assistive devices to automated production lines.</p>
+<p class="school">Boston University ’27 <b>·</b> Manufacturing Engineering</p>
+<div class="actions"><a class="button primary" href="#work">View projects ${icon('down')}</a><a class="button" href="#contact">Get in touch ${icon('up')}</a></div></div>
+<figure class="featured">${model(projects[1],true)}<figcaption><a href="${projectHref(projects[1])}index.html">Control arm bracket ${icon('up')}</a> <span>Illustrative assembly</span></figcaption></figure></section>
+${metric([['69%','Less rotational spillage in V1 testing'],['30%','Lighter control arm bracket'],['250+','Returns analyzed at SharkNinja']])}
+<section id="work" class="section"><div class="sectionhead"><h2>Selected projects<span>.</span></h2><a href="workshop/index.html">${icon('box')} Explore in 3D ${icon('up')}</a></div>
+<div class="grid">${projects.map(card).join('')}</div></section>
+<section class="section bio" id="experience"><div><h2>Experience<span>.</span></h2>
+<div class="profile">${photo('','headshot','Rahul Kumar')}<div><strong>Boston University</strong><p>B.S. in Mechanical Engineering<br>Manufacturing concentration<br>Expected May 2027</p></div></div>
+<a class="inline" href="${pdf}">Read full résumé ${icon('up')}</a></div>
+<div class="roles">
+<article><div class="meta">Jun – Aug 2026 · Needham, MA</div><h3>SharkNinja</h3><strong>CORE Quality Engineering Intern</strong>
+<p>I analyzed 250+ returned products across 10 SKUs and built a dashboard to track 38 failure modes. I also built a wind-load test rig and worked with manufacturing teams on more than 10 production-line improvements.</p></article>
+<article><div class="meta">Jun – Aug 2025 · Marshfield, MA</div><h3>Eversource</h3><strong>LNG Engineering Intern</strong>
+<p>I checked installations against piping and instrumentation diagrams, flagged discrepancies for design corrections, and managed equipment tagging and inspections at a new LNG facility.</p></article></div></section>
+<section class="section" id="skills"><h2>Technical skills<span>.</span></h2><div class="skills">${skills.map(([skill,tools,i])=>`<article><h3>${skill}</h3><p>${tools}</p><a class="inline" href="${i===-1?'#experience':projectHref(projects[i])+'index.html'}">${i===-1?'SharkNinja':projects[i].title} ${icon('right')}</a></article>`).join('')}</div></section>`;
+out('',layout('','Mechanical Engineering Portfolio','Mechanical engineering at Boston University. Explore Rahul Kumar’s prototypes, manufacturing projects and internships at SharkNinja and Eversource.',home,'share',true));
+const route='<figure class="flow"><div><b>Edie · Pin half</b><b>Mary · Slot half</b></div><span>→</span><b>Rosie · Assembly</b><span>→</span><b>Finished tool</b><figcaption>Two machining stations feed one robotic assembly station via the transport loop.</figcaption></figure>';
+for(let [i,p] of projects.entries()){
+ const dir=projectHref(p),next=projects[(i+1)%projects.length];
+ const content=`<article class="study"><a class="back inline" href="../../index.html#work">${icon('back')} All projects</a>
+ <div class="heading"><div><div class="eyebrow">${p.status}</div><h1>${p.title}<span>.</span></h1><p>${p.summary}</p>${tags(p.tools)}</div>
+ ${photo('../../',p.cover,p.photos.find(f=>f[0]===p.cover)?.[1]||'Illustrative thermal geometry with incoming flow',true)}</div>
+ ${metric(p.stats)}
+ <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">Illustrative 3D study · Geometry and motion are schematic.</p></div>
+ <div class="story"><section><h2>My role</h2><p>${p.role}</p></section><section><h2>Design brief</h2><p>${p.brief}</p></section>
+ ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
+ ${p.id==='cell'?route:''}
+ ${p.photos.length?`<section class="evidence"><h2>Project gallery<span>.</span></h2><div class="gallery">${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
+ ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}</section>`:''}
+ <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2><p>${p.lesson}</p></section></div>
+ ${p.pending?'<aside class="note">'+p.pending+'</aside>':''}
+ <a href="../../${projectHref(next)}index.html" class="next"><span class="eyebrow">Next project</span><strong>${next.title} ${icon('right')}</strong></a>
+ </article><dialog aria-label="Expanded project photo"><button aria-label="Close enlarged image">×</button><img alt=""><p></p></dialog>`;
+ out(dir,layout(dir,p.title,p.summary,content,p.cover,true))
+}
+const workshop=`<section class="shop"><a class="inline back" href="../index.html#work">${icon('back')} All projects</a><h1>3D workbench<span>.</span></h1><p>Select a model to inspect it, or jump to a case study below.</p>
+<div class="table" data-model="workshop" tabindex="0" role="region" aria-label="Interactive workbench"><canvas aria-label="Workbench with seven selectable engineering studies" role="img"></canvas>
+<div class="pins">${projects.map(p=>`<button class="pin" data-item="${p.id}" data-href="../${projectHref(p)}index.html" data-desc="${escape(p.result)}">${p.short}</button>`).join('')}</div>
+<div hidden class="work-info"><button class="all">← Workbench</button><a href="../index.html#work">View project</a><p></p></div></div>
+<p class="caption">All models are simplified illustrations. See the case studies for actual hardware and test results.</p>
+<div class="bench-list">${projects.map(p=>`<a href="../${projectHref(p)}index.html">${p.title} ${icon('up')}</a>`).join('')}</div></section>`;
+out('workshop/',layout('workshop/','3D workbench','Explore seven mechanical engineering projects as interactive 3D models.',workshop,'share',true));

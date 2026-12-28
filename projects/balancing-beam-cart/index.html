@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balancing beam cart · Rahul Kumar</title>
+<meta name="description" content="A motorized cart carries a freestanding aluminum bar out and back without tipping.">
+<link rel="canonical" href="https://rahulk.io/projects/balancing-beam-cart/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Balancing beam cart · Rahul Kumar"><meta property="og:description" content="A motorized cart carries a freestanding aluminum bar out and back without tipping.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rahulk.io/projects/balancing-beam-cart/">
+<meta property="og:image" content="https://rahulk.io/assets/photos/beam-cart-final.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf8">
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<script defer src="../../assets/js/site.js" data-viewer="../../assets/js/viewer.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="../../index.html"><img width="36" height="36" alt="" src="../../assets/favicon.svg">Rahul Kumar</a>
+<button aria-label="Menu" aria-expanded="false" aria-controls="nav" class="menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button>
+<nav aria-label="Main" id="nav"><a href="../../index.html#work">Projects</a><a href="../../index.html#experience">Experience</a><a href="../../index.html#skills">Skills</a><a href="../../index.html#contact">Contact</a><a class="bench-link" href="../../workshop/index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 4l9 5"/></svg> 3D Workbench</a></nav>
+<a class="resume" href="../../assets/Rahul_Kumar_Resume_MechE.pdf" download>Résumé <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+</div></header>
+<main id="main" class="wrap"><article class="study"><a class="back inline" href="../../index.html#work"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
+ <div class="heading"><div><div class="eyebrow">ME360 · Complete</div><h1>Balancing beam cart<span>.</span></h1><p>A motorized cart carries a freestanding aluminum bar out and back without tipping.</p><ul class="tags"><li>SolidWorks Motion</li><li>Laser cutting</li><li>3D printing</li><li>Arduino</li></ul></div>
+ <img fetchpriority="high" src="../../assets/photos/beam-cart-final.webp" alt="Completed cart with the bar supported at its base, printed wheels and onboard electronics."></div>
+ <dl class="metrics"><div><dt>18 ft</dt><dd>Round trip</dd></div><div><dt>18.82 s</dt><dd>Measured run time</dd></div><div><dt>32.2 in/s²</dt><dd>Calculated tipping threshold</dd></div></dl>
+ <section class="mechanism"><div class="sticky"><div data-model="cart" class="model ">
+ <div class="plot"><img loading="lazy" decoding="async" src="../../assets/photos/beam-cart-final.webp" alt="Balancing beam cart">
+ <canvas tabindex="0" role="img" aria-label="Illustrative 3D model of Balancing beam cart. Drag or use arrow keys to rotate."></canvas>
+ </div><div class="modelbar"><span class="hint"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a8 8 0 1 0 7 1M10 2v6l-6-3"/></svg> Drag to rotate</span><button class="assembly">Explode</button><button class="reset" aria-label="Reset model view" title="Reset view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></svg></button></div>
+ <span class="readout">Illustrative model</span></div><p class="caption">Illustrative 3D study · Geometry and motion are schematic.</p></div>
+ <div class="story"><section><h2>My role</h2><p>I analyzed the tipping limit, checked it in SolidWorks and worked with my team to select wheel size and test the completed cart.</p></section><section><h2>Design brief</h2><p>Move a one-foot vertical bar as quickly as possible over a variable out-and-back course. The bar can only rest on its base. No glue, fasteners or lateral supports may hold it upright.</p></section>
+ <section><h3>Predict tipping</h3><p>A free-body diagram gave a limiting acceleration of 32.2 in/s². At this threshold the reaction at one edge of the bar falls to zero.</p></section><section><h3>Check the model</h3><p>The SolidWorks motion study gave a zero edge reaction near 32.22 in/s². That close agreement made acceleration a useful design constraint for the drive system.</p></section><section><h3>Build and iterate</h3><p>We compared 3, 4, 5 and 6-inch wheels, choosing 4 inches for a velocity margin. Printed brackets, rubber tread and axle spacers addressed twisting, traction and wheel retention on the laser-cut platform.</p></section></div></section>
+ 
+ <section class="evidence"><h2>Project gallery<span>.</span></h2><div class="gallery"><figure><button class="zoom" aria-label="Enlarge image — Completed cart with the bar supported at its base, printed wheels and onboard electronics."><img loading="lazy" decoding="async" src="../../assets/photos/beam-cart-final.webp" alt="Completed cart with the bar supported at its base, printed wheels and onboard electronics."><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><figcaption>Completed cart with the bar supported at its base, printed wheels and onboard electronics.</figcaption></figure></div>
+ </section>
+ <div class="outcomes"><section><h2>Results</h2><p>The cart travelled nine feet in each direction in 18.82 seconds. The bar stayed upright through acceleration, braking and reversal.</p></section><section><h2>What I learned</h2><p>The calculation set the acceleration limit. Track testing exposed a different issue when wheels loosened on the axles, prompting a change to wheel retention and spacing.</p></section></div>
+ 
+ <a href="../../projects/claw-machine/index.html" class="next"><span class="eyebrow">Next project</span><strong>Claw machine <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+ </article><dialog aria-label="Expanded project photo"><button aria-label="Close enlarged image">×</button><img alt=""><p></p></dialog></main>
+<footer class="wrap" id="contact"><div class="foot"><div><span class="eyebrow">Contact</span><h2>Get in touch<span>.</span></h2></div><div><a href="mailto:rahulkumar314.rk@gmail.com">rahulkumar314.rk@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://linkedin.com/in/rahulkumar314">LinkedIn <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a download href="../../assets/Rahul_Kumar_Resume_MechE.pdf">Download résumé <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div></div>
+<div class="bottom"><span>© Rahul Kumar · Boston, MA</span><a href="#main">Back to top ↑</a></div></footer>
+</body></html>
