@@ -66,14 +66,19 @@ export const projects=[
  brief:'In ME360, we had to travel 5 to 10 feet, stop, return to the start and stop again as quickly as possible. A 12-inch aluminum bar stood upright on the platform with only its base in contact. We couldn’t use adhesive, fasteners or side supports to steady it.',
  process:[
   ['Find the tipping point','From a free-body diagram, I predicted that the bar would start to tip at 32.2 in/s². In SolidWorks Motion, I tracked the contact force at the edge of the base that would lift first. It reached zero at 32.22 in/s², closely matching the calculation.'],
-  ['Choose a wheel diameter','At 250 rpm, my 6-inch wheels reached 79 in/s in the 10-foot simulation. Our team compared 3-, 4-, 5- and 6-inch wheels. We chose 4 inches to leave a speed margin because we expected the motor to run below 250 rpm under load.'],
+  ['Choose a wheel diameter','We each simulated a different wheel diameter from 3 to 6 inches. I tracked how quickly the 6-inch wheels reached top speed within the available distance.'],
   ['Balance weight and stability','We laser-cut a 4.25 × 10.65-inch cardboard chassis. The axle length set the available width, and we chose the length to give the cart a stable wheelbase while keeping it light. Four screws on each printed axle bracket and motor mount kept the parts from twisting.'],
   ['Keep the wheels on the axles','We printed the wheels at 2% infill to reduce mass and added rubber tread for grip on tile. When wheels worked loose and came off during testing, we bonded them to the axles and added spacers to keep them equally spaced from the centerline.']
  ],
  outcome:'On the timed run, the cart traveled 9 feet out and 9 feet back in 18.82 seconds. The bar stayed upright through both stops and the reversal.',
  lesson:'I learned to separate the questions I could answer in simulation from the ones I needed to test on the floor. The contact force told me when the bar would start to lift. The first wheels came loose on the track, so we had to solve two separate problems. Adhesive held each wheel on its axle, and spacers kept it in position.',
- photos:[['beam-cart-final','The finished cart with rubber-treaded wheels, printed mounts and a laser-cut cardboard chassis.']],
- links:[['Watch the timed run','https://drive.google.com/file/d/1SJB-FFyOU0XnaPRWW-IMElCs4Xnc-Esi/view'],['ME360 project notes','https://sites.google.com/bu.edu/rkengprofile/projects/me360-projects#h.187fb11b94034bca_30']]
+ photos:[['beam-cart-final','The assembled cart with the bar upright and ready for the timed run.']],
+ buildPhotos:[
+  ['laser.jpg','Laser cutting the cardboard platform and bolt holes','We cut the chassis outline and mounting holes in one setup to locate the brackets.'],
+  ['axle.jpg','Fitting the axle into the green printed brackets beside the motor','The printed brackets hold the axle in line beside the motor mount.'],
+  ['assembly.jpg','Cart on the workbench with the controller and battery mounted','We grouped the electronics at one end to leave a flat surface for the bar.']
+ ],
+ links:[['Watch the timed run','https://drive.google.com/file/d/1SJB-FFyOU0XnaPRWW-IMElCs4Xnc-Esi/view']]
 },
 {
  id:'claw',slug:'claw-machine',title:'Claw machine',short:'Claw',area:'Electromechanical design',status:'ME360 · Complete',

@@ -238,3 +238,22 @@ dialog button{position:absolute;right:16px;top:16px;width:44px;height:44px;font-
  #work:has(.card:nth-child(7):last-child){padding-bottom:0;border-bottom:0}
 }
 @media(min-width:701px) and (max-width:860px){.grid .card:last-child:nth-child(7){grid-template-columns:calc(50% - 12px) auto}}
+
+/* ME360 analysis and build sequence */
+.cart-study p{max-width:76ch;line-height:1.7;margin-top:16px}
+.cart-plots,.cart-speed,.cart-plots>div{display:grid;gap:26px}
+.cart-plots,.cart-speed{grid-template-columns:4fr 5fr;margin-top:32px;align-items:center}
+.cart-study figure,.cart-plots>div{min-width:0}
+.cart-study .zoom{background:white;padding:12px 12px 40px;border:1px solid var(--rule)}
+.cart-study .zoom img{height:auto}
+.cart-study .zoom svg{bottom:5px;right:6px;width:30px;height:30px;padding:6px}
+.cart-study figcaption{margin-top:10px;color:var(--dim);font-size:14px;line-height:1.5}
+.cart-speed{border-top:1px solid var(--rule);padding-top:32px}
+.cart-speed h3{font-size:29px}
+.cart-study+.evidence{border-top:0}
+.cart-study+.evidence .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cart-study+.evidence .zoom img{aspect-ratio:4/3;height:auto;object-fit:cover}
+@media(max-width:760px){
+ .cart-plots,.cart-speed,.cart-study+.evidence .gallery{grid-template-columns:1fr}
+ .cart-study .zoom{padding:6px 6px 36px}
+}

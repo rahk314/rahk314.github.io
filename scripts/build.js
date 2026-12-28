@@ -8,6 +8,22 @@ const icon=k=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24
 const projectHref=p=>'projects/'+p.slug+'/';
 const photo=(root,file,alt,priority=false)=>'<img '+(priority?'fetchpriority="high"':'loading="lazy" decoding="async"')+' src="'+root+'assets/photos/'+file+'.webp" alt="'+escape(alt)+'">';
 const tags=tools=>'<ul class="tags">'+tools.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+// Original ME360 notebook, motion studies and fabrication photographs.
+const cartFigure=(file,alt,caption)=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}"><img loading="lazy" decoding="async" src="../../assets/photos/cart-${file}" alt="${escape(alt)}">${icon('expand')}</button><figcaption>${caption}</figcaption></figure>`;
+const cartStudy=`<section class="cart-study evidence">
+<h2>When does the bar tip<span>?</span></h2>
+<p>The bar was 12 inches tall and 1 inch wide. At the instant one edge lifts, the normal force acts half an inch from the centerline. Friction acts 6 inches below the center of mass. Balancing their moments gives a tipping acceleration of 0.5/6 × g, or <strong>32.2 in/s²</strong>.</p>
+<div class="cart-plots">
+${cartFigure('fbd.jpg','Hand-drawn free-body diagram of the bar and moment balance','My free-body diagram and calculation. The two moment arms set the tipping limit at one-twelfth of gravity.')}
+<div>
+${cartFigure('reaction.png','SolidWorks plot of edge reaction force falling through zero','The reaction at the lifting edge reaches zero about 0.92 seconds into the simulation.')}
+${cartFigure('acceleration.png','Acceleration ramp with the tipping point marked','Reading the acceleration at that same instant gives 32.22 in/s², within 0.1% of the hand calculation.')}
+</div></div>
+<div class="cart-speed"><div><h3>Speed over a short course</h3>
+<p>At 250 rpm, a 6-inch wheel covers about 18.85 inches per revolution without slipping. That works out to 78.5 in/s, close to the 79 in/s plateau in my simulation.</p>
+<p>We expected the motor to turn more slowly under load. Our team chose 4-inch wheels to leave a speed margin for the physical run.</p></div>
+${cartFigure('velocity.png','Simulated cart speed versus time for 6-inch wheels at 250 rpm','The 6-inch wheel simulation reaches 79 in/s within the 10-foot test distance. The timed run used 4-inch wheels.')}
+</div></section>`;
 function layout(dir,title,description,body,share='share',viewer=false){
  const r='../'.repeat(dir.split('/').length-1),url='https://rahulk.io/'+dir;
  const top=(key,txt)=>'<a href="'+r+'index.html#'+key+'">'+txt+'</a>';
@@ -84,8 +100,8 @@ for(let [i,p] of projects.entries()){
  <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">${p.id==='shelf'?'HPC shelf · Original Onshape assembly with illustrative exploded motion.':'Illustrative 3D study · Geometry and motion are schematic.'}</p></div>
  <div class="story"><section><h2>My role</h2><p>${p.role}</p></section><section><h2>Design brief</h2><p>${p.brief}</p></section>
  ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
- ${p.id==='cell'?route:''}
- ${p.photos.length?`<section class="evidence"><h2>Project gallery<span>.</span></h2><div class="gallery">${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
+ ${p.id==='cell'?route:p.id==='cart'?cartStudy:''}
+ ${p.photos.length?`<section class="evidence"><h2>${p.id==='cart'?'Building the cart':'Project gallery'}<span>.</span></h2><div class="gallery">${p.buildPhotos?.map(args=>cartFigure(...args)).join('')||''}${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
  ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}${(p.links||[]).map(([label,url])=>`<a class="button" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('up')}</a>`).join(' ')}</section>`:''}
  <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2>${[p.lesson].flat().map(paragraph=>'<p>'+paragraph+'</p>').join('')}</section></div>
  ${p.pending?'<aside class="note">'+p.pending+'</aside>':''}
