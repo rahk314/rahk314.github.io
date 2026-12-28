@@ -30,7 +30,7 @@ export const projects=[
  outcome:'The project reported a 30% weight reduction and a unit cost below $18. The vertical load rating comes from analysis. A physical proof-load test has not been documented here.',
  lesson:'Load capacity and manufacturability belong in the same design review. A comparison of baseline and final mass, fixtures and FEA constraints would make the next iteration easier to audit.',
  photos:[['bracket-cad','Initial SolidWorks model showing the mounting pattern and rectangular arms.'],['bracket-fea','SolidWorks von Mises stress plot for a simulated load case.'],['bracket-final','Finished aluminum component after CNC and manual milling.']],
- pending:'The interactive model uses illustrative fasteners and proportions. The photographs and CAD images show the actual project.'
+ pending:'The interactive model uses illustrative proportions. The photographs and CAD images show the actual project.'
 },
 {
  id:'cell',slug:'manufacturing-cell',title:'Automated manufacturing cell',short:'Robot cell',area:'Automation',status:'ME345 · Fall 2026',

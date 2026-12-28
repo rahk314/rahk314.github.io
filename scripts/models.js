@@ -33,7 +33,7 @@ function guides(g,a,b){
   l.computeLineDistances();g.add(l);l.userData.line=true
 }
 function bracket(g){
-  // Rounded bifurcated mounting bracket and a removable shoulder bolt.
+  // Rounded bifurcated mounting bracket, without separate fasteners.
   const body=group(g);
   const x=-1.02;
   for(const sign of [-1,1]){
@@ -43,21 +43,6 @@ function bracket(g){
   const wall=new T.Shape();wall.moveTo(-.895,-.844);wall.lineTo(-.895,.844);wall.lineTo(.895,.844);wall.lineTo(.895,-.844);wall.closePath();
   for(const j of [-1,1])hole(wall,j*.45,0,.232);
   let back=plate(body,wall,silver,1.61,0,0,.396,.022);back.rotation.set(Math.PI/2,0,Math.PI/2);
-  for(const j of [-1,1]){
-    let fitting=group(g,1.88,0,j*.45);fitting.rotation.z=-Math.PI/2;
-    ring(fitting,blue,0,0,0,.324,.191,.115);
-    ring(fitting,steel,0,-.227,0,.209,.156,.366);
-    apart(fitting,.64,0,0);
-  }
-  const bolt=group(g,x,1.51,0);apart(bolt,0,1.18,0);
-  ring(bolt,steel,0,0,0,.402,.192,.397,64,.022,6);
-  cyl(bolt,black,0,.12,0,.195,.025,6);
-  cyl(bolt,steel,0,-1.78,0,.193,3.2);
-  for(let i=0;i<16;i++)cyl(bolt,steel,0,-2.47-i*.057,0,.212,.028);
-  for(let i=0;i<16;i++)cyl(bolt,steel,0,-.175+i*.021,0,.407,.009);
-  for(const j of [-1,1])apart(ring(g,blue,x,j*1.29,0,.465,.24,.114),0,j*.46,0);
-  apart(ring(g,steel,x,-1.575,0,.43,.235,.402,6,.023),0,-1.14,0);
-  guides(g,[x,-2.49,0],[x,1.12,0]);guides(g,[1.8,0,.45],[2.51,0,.45]);guides(g,[1.8,0,-.45],[2.51,0,-.45]);
   g.rotation.set(.49,.73,-.47,'ZXY')
 }
 function utensil(g){

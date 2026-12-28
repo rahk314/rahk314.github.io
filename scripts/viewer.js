@@ -3,7 +3,7 @@ import {builders,explode,studio,bench} from './models.js';
 const el=document.querySelector('[data-model]');
 const motion=matchMedia('(prefers-reduced-motion:reduce)');
 function init(){
- const id=el.dataset.model,isBench=id==='workshop',hero=el.classList.contains('hero-model');
+ const id=el.dataset.model,isBench=id==='workshop',hero=el.classList.contains('hero-model'),canExplode=id!=='bracket';
  const canvas=el.querySelector('canvas'), ctl=el.querySelector('.assembly'), reset=el.querySelector('.reset');
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power',preserveDrawingBuffer:true});
  renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setClearColor(0xffffff,0);
@@ -13,7 +13,7 @@ function init(){
  const rim=new T.DirectionalLight(0xd3e5ff,2.1);rim.position.set(6,3,-3);scene.add(rim);
  scene.add(new T.HemisphereLight(0xf8fcff,0x8c9eaa,.78));
  const world=new T.Group(),part=new T.Group();world.add(part);scene.add(world);
- let yaw=0,pitch=0,amount=hero&&id!=='utensil'?1:0,goal=amount,active=false,manual=hero;
+ let yaw=0,pitch=0,amount=hero&&canExplode&&id!=='utensil'?1:0,goal=amount,active=false,manual=hero;
  let look=new T.Vector3(),zoom=1,objects=[],focused=null;
  if(isBench){
   bench(world);
@@ -78,8 +78,8 @@ function init(){
    lastDraw=now;
    if(Math.abs(amount-goal)>.002)render();else {amount=goal;lastDraw=0;}
    explode(part,amount);world.rotation.set(pitch,yaw,0,'YXZ');
-   ctl.textContent=goal>.5?'Assemble':'Explode';
-   if(!hero)el.querySelector('.readout').textContent=Math.round(amount*100)+'% exploded';
+   if(ctl)ctl.textContent=goal>.5?'Assemble':'Explode';
+   if(!hero&&canExplode)el.querySelector('.readout').textContent=Math.round(amount*100)+'% exploded';
   }
   renderer.render(scene,camera);
   if(!ready){el.classList.add('ready');ready=true}
@@ -97,9 +97,9 @@ function init(){
   canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=Math.max(-1.4,Math.min(1.4,drag[3]+(e.clientY-drag[1])*.01));render()};
   canvas.onlostpointercapture=()=>drag=null;
   canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;pitch+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;render()}};
-  ctl.onclick=()=>{goal=goal>.5?0:1;manual=true;render()};
-  reset.onclick=()=>{yaw=pitch=0;goal=hero&&id!=='utensil'?1:0;manual=hero;render()};
-  if(!hero)window.addEventListener('scroll',()=>{
+  if(ctl)ctl.onclick=()=>{goal=goal>.5?0:1;manual=true;render()};
+  reset.onclick=()=>{yaw=pitch=0;goal=hero&&canExplode&&id!=='utensil'?1:0;manual=hero;render()};
+  if(!hero&&canExplode)window.addEventListener('scroll',()=>{
    if(manual||motion.matches)return;
    const r=document.querySelector('.mechanism').getBoundingClientRect();
    goal=T.MathUtils.clamp((innerHeight*.52-r.top)/r.height*1.45,0,1);render()

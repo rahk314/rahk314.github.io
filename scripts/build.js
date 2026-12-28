@@ -87,9 +87,9 @@ function layout(dir,title,description,body,share='share',viewer=false){
 function model(p,hero=false){
  const r=hero?'':'../../';
  return `<div data-model="${p.id}" class="model ${hero?'hero-model':''}">
- <div class="plot">${photo(r,p.id==='utensil'?'utensil-cad-poster':hero?'hero':p.cover,p.id==='utensil'?'Fusion CAD assembly of the self-stabilizing utensil':hero?'Illustrative exploded control arm bracket assembly':p.title,hero)}
+ <div class="plot">${photo(r,p.id==='utensil'?'utensil-cad-poster':hero?'hero':p.cover,p.id==='utensil'?'Fusion CAD assembly of the self-stabilizing utensil':hero?'Illustrative control arm bracket':p.title,hero)}
  <canvas tabindex="0" role="img" aria-label="${p.id==='shelf'?'Onshape':p.id==='utensil'?'Fusion CAD':'Illustrative'} 3D model of ${p.title}. Drag or use arrow keys to rotate."></canvas>
- </div><div class="modelbar"><span class="hint">${icon('move')} Drag to rotate</span><button class="assembly">Explode</button><button class="reset" aria-label="Reset model view" title="Reset view">${icon('rotate')}</button></div>
+ </div><div class="modelbar"><span class="hint">${icon('move')} Drag to rotate</span>${p.id==='bracket'?'':'<button class="assembly">Explode</button>'}<button class="reset" aria-label="Reset model view" title="Reset view">${icon('rotate')}</button></div>
  ${hero?'':p.id==='shelf'?'<span class="readout">Onshape assembly</span>':p.id==='utensil'?'<span class="readout">Fusion CAD assembly</span>':'<span class="readout">Illustrative model</span>'}</div>`
 }
 const metric=a=>'<dl class="metrics">'+a.map(([n,l])=>'<div><dt>'+n+'</dt><dd>'+l+'</dd></div>').join('')+'</dl>';
@@ -128,7 +128,7 @@ for(let [i,p] of projects.entries()){
  <div class="heading"><div><div class="eyebrow">${p.status}</div><h1>${p.title}<span>.</span></h1><p>${p.summary}</p>${tags(p.tools)}</div>
  ${photo('../../',p.cover,p.photos.find(f=>f[0]===p.cover)?.[1]||'Illustrative thermal geometry with incoming flow',true)}</div>
  ${metric(p.stats)}
- <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">${p.id==='shelf'?'HPC shelf · Original Onshape assembly with illustrative exploded motion.':p.id==='utensil'?'Fusion 360 assembly (v44). Rotate to inspect or explode to reveal the internal components. Separation motion is illustrative.':'Illustrative 3D study · Geometry and motion are schematic.'}</p></div>
+ <section class="mechanism"><div class="sticky">${model(p)}<p class="caption">${p.id==='shelf'?'HPC shelf · Original Onshape assembly with illustrative exploded motion.':p.id==='utensil'?'Fusion 360 assembly (v44). Rotate to inspect or explode to reveal the internal components. Separation motion is illustrative.':p.id==='bracket'?'Illustrative 3D study · Bracket geometry is schematic.':'Illustrative 3D study · Geometry and motion are schematic.'}</p></div>
  <div class="story"><section><h2>My role</h2><p>${p.role}</p></section><section><h2>Design brief</h2><p>${p.brief}</p></section>
  ${p.process.map(([k,v])=>'<section><h3>'+k+'</h3><p>'+v+'</p></section>').join('')}</div></section>
  ${p.id==='cell'?route:p.id==='cart'?cartStudy:p.id==='utensil'?utensilStudy:''}
