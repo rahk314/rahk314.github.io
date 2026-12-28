@@ -43,13 +43,17 @@ export const projects=[
 {
  id:'shelf',slug:'hygiene-product-station',title:'Hygiene product station',short:'Station',area:'Design for manufacture',status:'HerPower Collective · Installed',
  cover:'shelf-final',summary:'I designed a mobile cabinet for a school in Nepal so staff could rearrange compartments as the sizes and mix of menstrual products changed.',
- result:'Capacity for 150+ reusable products',role:'As the mechanical engineer on HerPower Collective’s team, I modeled the cabinet in Onshape and prepared an 18-page illustrated guide for the carpenter. Teammates in Nepal gathered site measurements, coordinated fabrication and delivered the finished unit.',
+ result:'Stored over 150 hygiene products',role:'As the mechanical engineer on HerPower Collective’s team, I modeled the cabinet in Onshape and prepared an 18-page illustrated guide for the carpenter. Teammates in Nepal gathered site measurements, coordinated fabrication and delivered the finished unit.',
  tools:['Onshape','DFM','Fabrication drawings'],
- stats:[['150+','Reusable products (capacity)'],['18','Pages of drawings and instructions'],['Nepal','Built and delivered locally']],
+ stats:[['150+','Hygiene products stored'],['18','Pages of drawings and instructions'],['Nepal','Built and delivered locally']],
  brief:'The school needed a place to organize products for everyday use and keep bulk supplies secure. I asked the team for photos and measurements of the space, including nearby doors, outlets and any uneven flooring.',
  process:[['Make room for different products','Fixed bins would have forced us to predict package sizes. I designed removable dividers that slide into grooves along the upper compartment. Staff can move a divider to widen one section or take it out entirely. Sliding doors below keep reserve stock separate.'],['Decide which dimensions matter','Local carpenters warned that matching every interior dimension would add time and cost. I kept the minimum depth of the upper compartment so packages would fit, but let the carpenter adjust groove spacing and width as long as the dividers slid smoothly.'],['Specify how the hardware should work','I specified locking casters so staff could move the cabinet and secure it in place. The lid and sliding doors needed locks, and the lid needed to stay open without falling shut. The carpenter could choose locally available hardware that met those requirements.']],
- outcome:'A local carpenter built the cabinet with a Formica finish. In February 2026, the team delivered it to the nurse’s office at the school in Nepal.',
- lesson:'I learned to explain why a dimension matters. Giving the carpenter a minimum depth protected the fit of the products, while specifying a smooth sliding fit left room to work with the available divider material.',
+ outcome:'The finished cabinet stored over 150 hygiene products. A local carpenter built it with a Formica finish, and in February 2026 our team delivered it to the nurse’s office at the school in Nepal.',
+ lesson:[
+  'Working remotely with the team in Nepal taught me to use drawings as a common language. When a language barrier made a detail hard to explain, we could refer to the same illustration and discuss how the part should move.',
+  'While writing the 18-page build guide, I tried to imagine what the carpenter would need at the workbench. I used illustrations to show how the pieces fit together and key dimensions to guide the cuts. I learned to distinguish a critical dimension from a suggested starting point.',
+  'I thought through how the carpenter would build each part as I modeled it. For example, the packages set the minimum shelf depth, but the locally available divider material determined how wide to cut the grooves. Leaving that choice to the carpenter made the design easier to build.'
+ ],
  photos:[['shelf-cad','Onshape model with compartment layout and door hardware.'],['shelf-final','The completed station installed at the school in Nepal.']],
  document:['HPC_Menstrual_Corner_Shelf_Carpenter_Documentation.pdf','Open fabrication guide']
 },

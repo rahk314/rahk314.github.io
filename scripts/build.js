@@ -86,7 +86,7 @@ for(let [i,p] of projects.entries()){
  ${p.id==='cell'?route:''}
  ${p.photos.length?`<section class="evidence"><h2>Project gallery<span>.</span></h2><div class="gallery">${p.photos.map(([name,alt])=>`<figure><button class="zoom" aria-label="Enlarge image — ${escape(alt)}">${photo('../../',name,alt)}${icon('expand')}</button><figcaption>${alt}</figcaption></figure>`).join('')}</div>
  ${p.document?`<a class="button" href="../../assets/${p.document[0]}">${p.document[1]} (PDF) ${icon('up')}</a>`:''}</section>`:''}
- <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2><p>${p.lesson}</p></section></div>
+ <div class="outcomes"><section><h2>Results</h2><p>${p.outcome}</p></section><section><h2>What I learned</h2>${[p.lesson].flat().map(paragraph=>'<p>'+paragraph+'</p>').join('')}</section></div>
  ${p.pending?'<aside class="note">'+p.pending+'</aside>':''}
  <a href="../../${projectHref(next)}index.html" class="next"><span class="eyebrow">Next project</span><strong>${next.title} ${icon('right')}</strong></a>
  </article><dialog aria-label="Expanded project photo"><button aria-label="Close enlarged image">×</button><img alt=""><p></p></dialog>`;
