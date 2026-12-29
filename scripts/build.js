@@ -95,7 +95,7 @@ function layout(dir,title,description,body,share='share',viewer=false){
 <meta property="og:type" content="website"><meta property="og:url" content="${url}">
 <meta property="og:image" content="https://rahulk.io/assets/photos/${share}.webp">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf8">
-<link rel="stylesheet" href="${r}assets/css/styles.css">
+<link rel="stylesheet" href="${r}assets/css/styles.css${dir==='projects/manufacturing-cell/'?'?v=cell-video-1':''}">
 <script defer src="${r}assets/js/site.js" ${viewer?'data-viewer="'+r+'assets/js/viewer.js"':''}></script>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
