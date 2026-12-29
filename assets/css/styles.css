@@ -450,3 +450,21 @@ dialog button{position:absolute;right:16px;top:16px;width:44px;height:44px;font-
  .claw-study figcaption{font-size:13px}
  .claw-study figcaption strong{font-size:16px}
 }
+
+/* Original ME345 production footage */
+.cell-recording{margin-top:clamp(34px,5vw,62px);padding-top:clamp(30px,4vw,44px);border-top:1px solid var(--rule)}
+.cell-video-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+.cell-video-header .eyebrow{margin:0;white-space:nowrap}
+.cell-recording p{max-width:850px;margin-top:15px}
+.cell-video{margin:24px 0 0;width:100%}
+.cell-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#111722;border-radius:14px;border:1px solid var(--rule)}
+.cell-video figcaption{margin-top:10px;font-size:14px;color:var(--dim)}
+@media(max-width:700px){.cell-video-header{display:block}.cell-video-header .eyebrow{display:block;margin-top:12px}.cell-video{margin-top:20px}.cell-video video{border-radius:10px}}
+.cell-video-player{position:relative;isolation:isolate}
+.cell-video-start{position:absolute;inset:auto auto 24px 24px;display:flex;align-items:center;gap:12px;padding:13px 19px;border-radius:10px;border:1px solid #ffffff66;background:#111722e8;color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1.25;box-shadow:0 3px 14px #0004}
+.cell-video-start span{display:grid;place-items:center;color:#fff;background:#315de1;border-radius:50%;width:34px;height:34px;padding-left:2px;font-size:15px}
+.cell-video-start:hover{background:#17233e}
+.cell-video-start:focus-visible{outline:3px solid #8ab4ff;outline-offset:4px}
+.cell-video-start[hidden],.cell-video-status[hidden]{display:none}
+.cell-video-status{margin:0!important;position:absolute;left:12px;right:12px;bottom:55px;max-width:none!important;padding:10px 14px;border-radius:8px;background:#111722e6;color:#fff!important;font-size:14px;pointer-events:none;text-align:center}
+@media(max-width:700px){.cell-video-start{left:12px;bottom:12px;padding:9px 12px;font-size:13px;gap:8px}.cell-video-start span{width:27px;height:27px;font-size:12px}}

@@ -18,6 +18,20 @@ export function cellPage(p,{photo,icon,escape}){
  <div class="cell-steps">${phases.map(([time,name,desc],i)=>`<div><button data-time="${time}" aria-pressed="false"><span>0${i+1}</span>${name}</button><p>${desc}</p></div>`).join('')}</div>
  </div>
  <p class="cell-credit" hidden>Interactive reconstruction of one cycle. Drag to rotate or select a step to jump to it. Positions and timing are illustrative. The colors distinguish the two white HDPE parts.</p>
+ <section class="cell-recording" aria-labelledby="cell-video-heading">
+ <div class="cell-video-header"><h2 id="cell-video-heading">Production in action<span>.</span></h2><span class="eyebrow">1 min 57 sec · Lab footage</span></div>
+ <p>Watch the two mills machine the parts in parallel, then follow the pallets to Rosie as she flips the lid, seats it on the body and transfers the finished roller to the bin. The footage combines time-lapse machining with real-time assembly.</p>
+ <figure class="cell-video" data-production-video>
+ <div class="cell-video-player">
+ <video playsinline preload="none" width="1600" height="900" poster="../../assets/photos/cell-video-poster.webp" aria-label="Clay Play Today — automated manufacturing process" data-playlist="../../assets/video/clay/index.m3u8"></video>
+ <button type="button" class="cell-video-start" aria-label="Play the production video"><span aria-hidden="true">▶</span> Play production video</button>
+ <p class="cell-video-status" role="status" hidden></p>
+ </div>
+ <noscript><p>Enable JavaScript to watch the production video.</p></noscript>
+ <figcaption>Our team's ME345 production video, showing Clay Play Today being machined and assembled in the automated laboratory.</figcaption>
+ </figure>
+ <script defer src="../../assets/js/cell-video.js"></script>
+ </section>
  <div class="cell-pair cell-brief"><div><h3>Three programs, two pallets</h3><p>Our team of six ran three programs concurrently in BUMES, the lab’s manufacturing execution system. Edie at Station 4 and Mary at Station 3 each controlled a mill. Rosie at Station 1 managed both the conveyor and assembly.</p><p>Once we set up the stock and pallets, the cell ran unattended. Sending the pallets out during machining let the robots unload directly onto them. The mills could start the next pair while Rosie finished the previous tool.</p></div>
  ${figure('cell-gripper','UR5 wrist with a parallel gripper and black fingers','The two blanks differ in thickness, but both have the same 3 × 2 in footprint.')}</div>
  </section>
