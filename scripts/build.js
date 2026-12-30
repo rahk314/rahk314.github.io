@@ -57,7 +57,7 @@ const utensilStudy=`<section class="sdr-study evidence">
 <p>The capstone uses two complementary subsystems. The CAD views below show the active utensil and passive elbow brace.</p>
 <div class="sdr-grid sdr-mechanical">
 <article><h3>Active roll stabilization</h3>
-${utensilFigure('section.webp','CAD section view of the active utensil showing the servo, battery, PCB and shaft','Section view: the servo sits near the head, the battery and PCB are supported inside the handle, and the shaft couples the actuator to the bowl.')}
+${utensilFigure('section.webp','CAD section view of the active utensil showing the servo, battery, PCB and shaft','Section view: the servo sits near the head, the battery and PCB are supported inside the handle, and the shaft connects the actuator to the spoon head.')}
 <p>A rechargeable 14500 cell powers the electronics and servo. The keyed attachment carries corrective torque, and the proposed journal gives external loads a structural path into the housing.</p></article>
 <article><h3>Passive arm damping</h3>
 ${utensilFigure('brace.webp','CAD assembly of the passive hinged arm brace with four straps and a center rotary damper','Hinge CAD: separate forearm and upper-arm wraps transfer motion to the geared hinge.')}
@@ -75,8 +75,8 @@ ${utensilFigure('pcb-layout.png','Printed circuit board layout with antenna keep
 <h2>Engineering checks<span>.</span></h2>
 <p>These values are preliminary design calculations and recorded component-level measurements, not integrated-system performance claims.</p>
 <div class="sdr-checks">
-<article><span class="sdr-value">2.24×</span><h3>Estimated torque margin</h3><p>At the nominal 3.7 V battery voltage, the estimated margin is 2.24 relative to a calculated 0.016 N·m requirement for a 45 g loaded head, 8 Hz disturbance and 5° rotational amplitude. Verify under actual load.</p></article>
-<article><span class="sdr-value">2.44</span><h3>Preliminary shaft safety factor</h3><p>For the proposed 5 mm 316L shaft under a 10 N load; the calculated factor is 4.41 at 5 N. Material and assembly interfaces remain subject to confirmation.</p></article>
+<article><span class="sdr-value">2.24×</span><h3>Estimated torque margin</h3><p>At the nominal 3.7 V battery voltage, the estimated margin is 2.24 relative to a calculated 0.016 N·m requirement for a 45 g loaded head, 8 Hz disturbance and 5° rotational amplitude.</p></article>
+<article><span class="sdr-value">2.44</span><h3>Preliminary shaft safety factor</h3><p>The proposed 5 mm-diameter 316L stainless steel shaft has a calculated factor of safety of 2.44 under a 10 N load and 4.41 under a 5 N load. These estimates depend on the final material selection and how the shaft is supported in the assembly.</p></article>
 <article><span class="sdr-value">3.02 h</span><h3>Estimated runtime</h3><p>The 1,000 mAh battery calculation uses approximately 130 mA average current under a recorded simulated tremor condition (~500 mg), limited usable capacity and a 20% derating. Estimated dock recharge is 1.47 h.</p></article>
 <article><span class="sdr-value">$186.58</span><h3>Estimated manufacturing cost</h3><p>$90.25 for the utensil and $96.33 for the brace. Approximately 55% of the approved $500 development budget has been allocated; costs remain provisional.</p></article>
 </div>
